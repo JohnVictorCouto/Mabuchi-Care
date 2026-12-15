@@ -166,7 +166,7 @@ contentModal.addEventListener("click", (event) => {
                 <label><span>Full name</span><input required value=""></label>
                 <label><span>Date of birth</span><input type="date" required></label>
                 <label><span>Patient ID</span><input value="MC-001"></label>
-                <label><span>Primary caregiver</span><input value="Ana Costa"></label>
+                <label><span>Primary caregiver</span><input value="Emily Carter"></label>
                 <div class="modal-actions" style="grid-column:1/-1"><button class="secondary-button" type="button" id="cancelNewPatient">Cancel</button><button class="primary-button" type="submit">Create patient</button></div>
             </form>
         `);
@@ -256,9 +256,9 @@ document.querySelectorAll(".patient-switcher").forEach((button) => {
         <div class="patient-directory">
             <label class="directory-search"><span>Search patients</span><input id="patientSearch" type="search" placeholder="Name or patient ID"></label>
             <div class="patient-options">
-                <button type="button" class="patient-option active" data-patient="Ricardo Mendes"><span>RM</span><div><strong>Ricardo Mendes</strong><small>MC-001284 · 68 years</small></div><b>Selected</b></button>
-                <button type="button" class="patient-option" data-patient="Helena Lima"><span>HL</span><div><strong>Helena Lima</strong><small>MC-001311 · 74 years</small></div><b>Open</b></button>
-                <button type="button" class="patient-option" data-patient="João Pereira"><span>JP</span><div><strong>João Pereira</strong><small>MC-001389 · 61 years</small></div><b>Open</b></button>
+                <button type="button" class="patient-option active" data-patient="Michael Reed"><span>MR</span><div><strong>Michael Reed</strong><small>MC-001284 · 68 years</small></div><b>Selected</b></button>
+                <button type="button" class="patient-option" data-patient="Sophia Lee"><span>SL</span><div><strong>Sophia Lee</strong><small>MC-001311 · 74 years</small></div><b>Open</b></button>
+                <button type="button" class="patient-option" data-patient="James Wilson"><span>JW</span><div><strong>James Wilson</strong><small>MC-001389 · 61 years</small></div><b>Open</b></button>
             </div>
             <button class="secondary-button full-width" type="button" id="newPatient">+ Add patient</button>
         </div>
@@ -478,8 +478,8 @@ const reviewConsent = document.getElementById("reviewConsent");
 if (reviewConsent) {
     reviewConsent.addEventListener("click", () => openContentModal("Consent history", "Privacy and security", `
         <div class="consent-timeline">
-            <div class="consent-event"><b>✓</b><div><strong>Family access accepted</strong><p>10 Dec 2026 · Ana Costa</p></div></div>
-            <div class="consent-event"><b>✓</b><div><strong>Data processing accepted</strong><p>10 Dec 2026 · Ricardo Mendes</p></div></div>
+            <div class="consent-event"><b>✓</b><div><strong>Family access accepted</strong><p>10 Dec 2026 · Emily Carter</p></div></div>
+            <div class="consent-event"><b>✓</b><div><strong>Data processing accepted</strong><p>10 Dec 2026 · Michael Reed</p></div></div>
             <div class="consent-event"><b>✓</b><div><strong>Clinical sharing enabled</strong><p>08 Dec 2026 · Authorized professional</p></div></div>
             <div class="consent-event revoke"><b>−</b><div><strong>No previous access revoked</strong><p>Audit log is clear</p></div></div>
         </div>
@@ -568,7 +568,7 @@ document.querySelectorAll(".password-toggle").forEach((button) => {
 document.getElementById("forgotPassword").addEventListener("click", () => {
     openContentModal("Reset password", "Account security", `
         <form class="form-grid" id="resetPasswordForm">
-            <label class="full"><span>Email address</span><input type="email" required value="ana.costa@email.com"></label>
+            <label class="full"><span>Email address</span><input type="email" required value="emily.carter@email.com"></label>
             <div class="modal-actions" style="grid-column:1/-1"><button class="secondary-button" type="button" data-close-modal>Cancel</button><button class="primary-button" type="submit">Send reset link</button></div>
         </form>
     `);
@@ -587,7 +587,7 @@ languageSelect.addEventListener("change", () => {
 
 document.getElementById("caregiverMenu").addEventListener("click", () => openContentModal("Caregiver menu", "Account", `
     <div class="account-menu">
-        <button type="button"><strong>Profile</strong><span>Ana Costa</span></button>
+        <button type="button"><strong>Profile</strong><span>Emily Carter</span></button>
         <button type="button"><strong>Preferences</strong><span>Language and accessibility</span></button>
         <button type="button" id="logoutButton" class="logout-option"><strong>Sign out</strong><span>Return to the login screen</span></button>
     </div>
