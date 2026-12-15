@@ -17,7 +17,6 @@ A aplicação organiza informações do paciente, condições de saúde, medicam
 - [Internacionalização](#internacionalização)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
 - [Estrutura do projeto](#estrutura-do-projeto)
-- [Como executar](#como-executar)
 - [Dados e privacidade](#dados-e-privacidade)
 - [Limitações atuais](#limitações-atuais)
 - [Próximos passos](#próximos-passos)
