@@ -1,23 +1,26 @@
 # Mabuchi Care
 
-**Mabuchi Care** é um protótipo de plataforma web para acompanhamento integrado de pacientes que utilizam a **Gyro Glove**, uma luva desenvolvida para auxiliar na estabilização de tremores e promover maior independência nas atividades cotidianas.
+Mabuchi Care é um protótipo visual e interativo de uma plataforma web para acompanhamento integrado de pacientes que utilizam a **Gyro Glove**, uma luva desenvolvida para auxiliar na estabilização de tremores e promover maior independência nas atividades cotidianas.
 
-A aplicação organiza informações do paciente, condições de saúde, medicamentos, sessões da luva, avaliações de atividades diárias, familiares autorizados, relatórios e configurações de privacidade em uma interface moderna, responsiva e bilíngue.
+A interface organiza dados pessoais, condições clínicas, medicamentos, sessões da luva, avaliações de atividades diárias, familiares autorizados, relatórios, notificações e configurações de privacidade.
 
-> **Importante:** este repositório contém um protótipo de interface funcional. Os dados exibidos são fictícios e não representam recomendações clínicas. O projeto não realiza diagnósticos médicos nem deve ser utilizado como substituto para acompanhamento profissional.
-
----
+> **Aviso importante:** este repositório é apenas um protótipo visual. Os dados, contas, sessões, conexões e relatórios são fictícios ou simulados. A plataforma não realiza diagnósticos, não calcula recomendações clínicas e não substitui acompanhamento médico profissional.
 
 ## Conteúdo
 
-- [Objetivo do projeto](#objetivo-do-projeto)
-- [Principais funcionalidades](#principais-funcionalidades)
+- [Visão geral](#visão-geral)
+- [Tela de acesso](#tela-de-acesso)
+- [Principais recursos](#principais-recursos)
 - [Telas disponíveis](#telas-disponíveis)
+- [Escala de Hoehn e Yahr](#escala-de-hoehn-e-yahr)
 - [Tutorial integrado](#tutorial-integrado)
 - [Internacionalização](#internacionalização)
+- [Acessibilidade e preferências](#acessibilidade-e-preferências)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
+- [Como executar](#como-executar)
 - [Estrutura do projeto](#estrutura-do-projeto)
-- [Dados e privacidade](#dados-e-privacidade)
+- [Dados e persistência](#dados-e-persistência)
+- [Privacidade e segurança](#privacidade-e-segurança)
 - [Limitações atuais](#limitações-atuais)
 - [Próximos passos](#próximos-passos)
 - [Modelo de dados sugerido](#modelo-de-dados-sugerido)
@@ -26,99 +29,156 @@ A aplicação organiza informações do paciente, condições de saúde, medicam
 
 ---
 
-## Objetivo do projeto
+## Visão geral
 
-A Mabuchi Care foi concebida para apoiar três necessidades observadas no contexto do projeto Gyro Glove:
+O projeto foi concebido para apoiar três necessidades observadas no contexto da Gyro Glove:
 
-1. **Promover independência** nas atividades cotidianas.
-2. **Tornar visível o cuidado**, que muitas vezes é realizado de maneira não formal pela família.
-3. **Compartilhar informações e alertas autorizados** com familiares e profissionais de saúde.
+1. Promover independência nas atividades cotidianas.
+2. Tornar visível o cuidado realizado por familiares e cuidadores.
+3. Organizar observações, alertas e tendências autorizadas para pacientes, cuidadores e profissionais.
 
-O objetivo da plataforma não é substituir profissionais ou gerar diagnósticos. Ela organiza dados observacionais para ajudar pacientes, cuidadores e profissionais a acompanhar tendências, sessões de uso e mudanças na autonomia ao longo do tempo.
+A aplicação demonstra o fluxo completo de interface sem depender de servidor ou banco de dados. Todas as ações importantes são representadas por modais, mensagens de feedback e mudanças visuais no navegador.
 
 ---
 
-## Principais funcionalidades
+## Tela de acesso
 
-### Dashboard do paciente
+Ao abrir o projeto, o usuário vê uma tela de login antes do painel principal.
 
-- Visão geral de uso da luva.
+### Recursos da tela de login
+
+- Campo de email e senha.
+- Opção para exibir ou ocultar a senha.
+- Campo “Remember me”.
+- Recuperação de senha visual.
+- Alternância para criar uma conta.
+- Seleção de perfil: cuidador, paciente ou profissional clínico.
+- Seletor de idioma em inglês e japonês.
+- Rodapé fixo com copyright, Privacidade e Ajuda.
+- Fluxo visual de entrada para o painel principal.
+- Rodapé responsivo e compatível com telas menores.
+
+> O login, o cadastro e a recuperação de senha são simulados no front-end. Não há autenticação segura ou credenciais reais neste protótipo.
+
+---
+
+## Principais recursos
+
+### Dashboard
+
+- Visão geral de uso da Gyro Glove.
 - Estimativa observacional de redução do tremor.
 - Frequência média registrada.
 - Pontuação de independência.
-- Tendência de tremor dos últimos sete dias.
-- Resumo das atividades diárias.
-- Última sessão da Gyro Glove.
+- Tendência dos últimos sete dias.
+- Resumo das atividades do dia.
+- Última sessão realizada.
 - Próximos horários de medicação.
+- Status visual de sincronização.
+- Registro rápido de observações de cuidado.
 
 ### Perfil do paciente
 
 - Dados pessoais e de contato.
-- Data de nascimento e idade.
-- Informação da mão dominante.
+- Data de nascimento.
+- Mão dominante.
 - Mão em que a luva é utilizada.
+- Endereço e situação de moradia.
 - Contato de emergência.
-- Situação de moradia.
-- Identificação visual do paciente.
+- Troca entre pacientes.
+- Cadastro visual de novos pacientes.
+- Busca de pacientes por nome ou ID.
 
 ### Perfil médico
 
 - Diagnóstico principal informado.
-- Outras condições declaradas.
 - Data do diagnóstico.
 - Lado afetado.
 - Mobilidade.
 - Histórico de quedas.
-- Sintomas percebidos pelo paciente ou cuidador.
-- Intensidade subjetiva dos sintomas.
+- Outras condições declaradas.
+- Sintomas observados.
+- Intensidade percebida.
+- Escala clínica de Hoehn & Yahr.
+- Campo para observações médicas informadas pelo usuário.
 
 ### Medicamentos
 
-- Nome e dosagem dos medicamentos.
-- Frequência e horários.
+- Cadastro visual de medicamentos.
+- Dosagem e frequência.
+- Horários de administração.
 - Linha do tempo diária.
-- Registro visual de medicação administrada.
-- Histórico de tratamentos informado.
+- Registro visual de doses administradas.
+- Status ativo ou agendado.
+- Formulário visual de novo medicamento.
 
 ### Monitoramento de tremor
 
 - Frequência dominante.
 - Amplitude média.
-- Quantidade de sessões.
-- Tempo de utilização da luva.
-- Tendência observacional em períodos de 7 dias, 30 dias e 6 meses.
-- Dados preparados para integração futura com sensores IMU.
+- Número de sessões.
+- Tempo total de utilização.
+- Tendências de 7 dias, 30 dias e 6 meses.
+- Gráficos de linha e barras.
+- Dados preparados visualmente para futura integração com sensores IMU.
 
-### Avaliação de atividades diárias
+### Avaliação de atividades
 
 - Alimentação.
 - Escrita.
-- Segurar objetos ou copos.
+- Segurar copos.
 - Uso de talheres.
 - Vestimenta.
 - Higiene pessoal.
-- Classificação entre independente, dificuldade ou necessidade de ajuda.
-- Histórico para acompanhamento da autonomia.
+- Avaliação independente, difícil ou com necessidade de ajuda.
+- Formato pronto para copiar para a área de transferência.
 
 ### Família e cuidadores
 
-- Cadastro de familiares e cuidadores.
-- Designação do cuidador principal.
-- Autorização de acesso.
-- Permissões granulares.
-- Controle sobre visualização de histórico e tendências.
-- Recebimento opcional de alertas.
-- Separação entre consulta e edição de informações médicas.
+- Lista de contatos autorizados.
+- Cuidador principal.
+- Convite visual de novos cuidadores.
+- Permissões de leitura.
+- Permissões de histórico e tendências.
+- Permissões de alertas.
+- Restrição visual para edição médica.
+- Separação entre acesso de consulta e acesso administrativo.
 
-### Relatórios e privacidade
+### Saúde e relatórios
 
-- Resumos periódicos de saúde.
-- Avaliações de atividades.
-- Relatórios de uso da luva.
-- Preparação para exportação em PDF.
-- Consentimento para compartilhamento.
-- Revisão de dados compartilhados.
-- Controles de notificação e segurança.
+- Resumos periódicos.
+- Avaliação mensal de atividades.
+- Relatório de uso da luva.
+- Prévia completa antes de exportar.
+- Opções de conteúdo do relatório.
+- Compartilhamento seguro simulado.
+- Preparação visual para PDF.
+- Histórico de consentimentos.
+
+### Notificações
+
+- Lembretes de medicamentos.
+- Sessões concluídas.
+- Atualizações de acesso familiar.
+- Marcar todas como lidas.
+- Abrir detalhes de uma notificação.
+- Contador de notificações não lidas.
+
+### Busca global
+
+- Busca rápida por páginas.
+- Atalho de teclado com `Ctrl+K` ou `Cmd+K`.
+- Navegação direta por medicamentos, relatórios e perfis.
+- Estado visual de resultados vazios.
+- Fechamento com `Esc`.
+
+### Linha do tempo e observações
+
+- Registro visual de observações.
+- Tipos como queda, sono, estresse, medicamento ou observação geral.
+- Data e hora de ocorrência.
+- Opção de compartilhamento com cuidadores autorizados.
+- Feedback após salvar.
 
 ---
 
@@ -126,23 +186,40 @@ O objetivo da plataforma não é substituir profissionais ou gerar diagnósticos
 
 | Tela | Finalidade |
 |---|---|
+| Login | Entrada, cadastro e recuperação visual de conta |
 | Dashboard | Visão consolidada do acompanhamento |
 | Patient Profile | Dados pessoais e situação do paciente |
-| Medical Profile | Condições médicas e sintomas relatados |
-| Medications | Medicamentos e horários |
+| Medical Profile | Condições médicas, sintomas e escala de mobilidade |
+| Medications | Medicamentos, dosagens e horários |
 | Tremor Monitoring | Dados da Gyro Glove e tendências |
 | Daily Activities | Avaliação da independência |
-| Family & Caregivers | Autorização e permissões de familiares |
-| Health Reports | Relatórios e histórico |
+| Family & Caregivers | Autorizações e permissões |
+| Health Reports | Relatórios e prévia de compartilhamento |
 | Notifications | Alertas e lembretes |
-| Privacy & Settings | Consentimento e configuração |
+| Privacy & Settings | Consentimento, segurança e acessibilidade |
 | Tutorial | Guia completo de cadastro e uso diário |
+
+---
+
+## Escala de Hoehn e Yahr
+
+A tela de perfil médico utiliza uma interface visual para os cinco estágios tradicionais da Escala de Hoehn & Yahr.
+
+| Estágio | Descrição |
+|---|---|
+| 1 | Sintomas predominantemente unilaterais, com incapacidade funcional mínima ou inexistente |
+| 2 | Sintomas bilaterais sem comprometimento significativo do equilíbrio |
+| 3 | Sintomas bilaterais leves a moderados, com reflexos posturais prejudicados, mas mantendo deambulação independente |
+| 4 | Incapacidade grave, com necessidade de assistência para permanecer em pé ou caminhar |
+| 5 | Necessidade de cadeira de rodas ou confinamento ao leito sem assistência constante |
+
+Cada estágio apresenta uma descrição resumida e pode ser selecionado visualmente no formulário. A escala é exibida como informação clínica de referência e não substitui avaliação médica.
 
 ---
 
 ## Tutorial integrado
 
-A plataforma inclui uma página de tutorial acessível pelo menu lateral com um fluxo completo de uso:
+A plataforma inclui um tutorial acessível pelo menu lateral com um fluxo completo de uso:
 
 1. Seleção do paciente.
 2. Revisão do Dashboard.
@@ -156,20 +233,31 @@ A plataforma inclui uma página de tutorial acessível pelo menu lateral com um 
 10. Configuração de privacidade e alertas.
 11. Exportação e compartilhamento de relatórios.
 
-O tutorial também apresenta uma checklist diária, lembrete de segurança e respostas às principais dúvidas sobre diagnóstico, acesso familiar e uso clínico dos dados.
+O tutorial também oferece:
+
+- Checklist diária persistida visualmente durante o uso.
+- Lembrete de segurança.
+- Respostas às principais dúvidas sobre diagnóstico, acesso familiar e uso clínico dos dados.
+- Onboarding inicial em três etapas.
 
 ---
 
 ## Internacionalização
 
-Atualmente, a interface suporta:
+O protótipo suporta dois idiomas:
 
-- **English**
-- **日本語 — Japanese**
+- English
+- Japanese — 日本語
 
-O idioma padrão é inglês. A preferência selecionada pelo usuário é armazenada no `localStorage` do navegador.
+O idioma pode ser alterado:
 
-As traduções são organizadas em arquivos JSON dentro da pasta [`bundles/`](./bundles):
+- Na tela de login.
+- No cabeçalho do painel.
+- Nas preferências da aplicação.
+
+A preferência é armazenada no `localStorage` do navegador.
+
+As traduções ficam organizadas em:
 
 ```text
 bundles/
@@ -179,7 +267,7 @@ bundles/
 
 Cada bundle pode conter:
 
-- `labels`: textos visíveis da interface.
+- `labels`: textos visíveis.
 - `ariaLabels`: textos usados por atributos de acessibilidade.
 - `language`: nome do idioma.
 
@@ -200,34 +288,85 @@ Exemplo:
 Para adicionar outro idioma:
 
 1. Criar `bundles/<código>.json`.
-2. Adicionar o idioma ao elemento `select` em `index.html`.
+2. Adicionar o idioma aos seletores existentes em `index.html`.
 3. Informar os rótulos traduzidos no novo bundle.
-4. Validar o JSON antes da execução.
+4. Validar o conteúdo JSON.
+5. Testar login, dashboard e formulários no novo idioma.
+
+---
+
+## Acessibilidade e preferências
+
+O protótipo inclui recursos de apresentação para melhorar o uso:
+
+- Modo escuro.
+- Texto ampliado.
+- Alto contraste.
+- Redução de movimento.
+- Navegação por teclado.
+- Foco visível em controles.
+- Modais com semântica de diálogo.
+- Atributos `aria-label` e estados selecionados.
+- Alternância clara de abas e opções.
+- Layout responsivo para celular, tablet e desktop.
+- Preferências armazenadas no navegador.
 
 ---
 
 ## Tecnologias utilizadas
 
-### Atualmente
+### Implementado no protótipo
 
 - HTML5.
 - CSS3.
 - JavaScript moderno.
-- JSON para bundles de tradução.
-- Fontes Google Fonts.
+- JSON para internacionalização.
+- Google Fonts.
+- `localStorage` para preferências e estado visual.
 - Interface responsiva sem framework.
-- `localStorage` para preferência de idioma.
+- Modal, busca global e navegação totalmente no front-end.
 
-### Integrações planejadas
+### Preparado visualmente para integrações futuras
 
-- JavaScript ou TypeScript.
-- Firebase ou Supabase.
 - Autenticação por usuário.
-- Controle de acesso por funções.
-- Banco de dados para dados clínicos e administrativos.
-- API para receber dados da Gyro Glove.
-- Exportação de relatórios em PDF.
-- Notificações em tempo real.
+- Firebase, Supabase ou outro backend.
+- Banco de dados clínico.
+- API da Gyro Glove.
+- WebSocket ou notificações em tempo real.
+- Bluetooth para sensores e dispositivos.
+- Exportação real de PDF.
+- Controle de acesso por função.
+- Registro de auditoria.
+
+---
+
+## Como executar
+
+### Opção 1: abrir diretamente
+
+Abra o arquivo [`index.html`](./index.html) em um navegador moderno.
+
+### Opção 2: executar com servidor local
+
+Com Python instalado:
+
+```bash
+python -m http.server 5500
+```
+
+Depois acesse:
+
+```text
+http://localhost:5500
+```
+
+Com Node.js e `npx`:
+
+```bash
+npx serve .
+```
+
+Um servidor local é recomendado para testar corretamente o carregamento dos bundles de idioma e o `localStorage`.
 
 ---
 
@@ -247,35 +386,67 @@ Projeto/
 
 ### Arquivos principais
 
-- `index.html`: estrutura completa das telas da plataforma.
-- `styles.css`: identidade visual, responsividade e componentes.
-- `script.js`: navegação, ações de interface e carregamento dos bundles.
-- `bundles/en.json`: configuração do bundle inglês.
-- `bundles/ja.json`: configuração do bundle japonês.
+- [`index.html`](./index.html): estrutura das telas, autenticação e componentes.
+- [`styles.css`](./styles.css): identidade visual, temas e responsividade.
+- [`script.js`](./script.js): navegação, formulários, modais, idiomas e preferências.
+- [`bundles/en.json`](./bundles/en.json): textos em inglês.
+- [`bundles/ja.json`](./bundles/ja.json): textos em japonês.
+- [`LICENSE`](./LICENSE): licença MIT.
 
 ---
 
-## Acessar Site
+## Dados e persistência
+
+Atualmente, os dados exibidos são fictícios e permanecem apenas como estado visual ou no `localStorage` para preferências e seleção de idioma.
+
+Não há neste protótipo:
+
+- Banco de dados persistente.
+- Armazenamento seguro de usuários.
+- API da Gyro Glove.
+- Sincronização real.
+- Exportação real de PDF.
+- Compartilhamento seguro.
+- Auditoria de acessos.
+
+---
+
+## Privacidade e segurança
+
+As informações médicas são sensíveis. Uma implementação real deve incluir:
+
+- Consentimento explícito antes do compartilhamento.
+- Revogação imediata de acessos familiares.
+- Perfis separados por paciente, cuidador, profissional e administrador.
+- Permissões granulares por finalidade.
+- Restrição de edição médica.
+- Histórico de consentimento e alterações.
+- Registro de visualizações e downloads.
+- Autenticação com proteção contra sessões indevidas.
+- Criptografia de dados em trânsito e em repouso.
+- Minimização e retenção limitada dos dados.
+- Conformidade com LGPD e regras locais aplicáveis à saúde.
+- Avisos claros de que dados observacionais não são diagnósticos.
+
+---
+
+## Limitações atuais
+
+- Não há autenticação backend.
+- Não há persistência de pacientes ou prontuários.
+- Não há medição real da Gyro Glove.
+- Não há geração real de PDF.
+- Não há envio real de convites ou notificações.
+- Não há controle real de consentimento.
+- Não há sincronização entre dispositivos.
+- Os dados podem ser usados apenas como demonstração visual.
+
+## Acessar o site
 
 https://johnvictorcouto.github.io/Mabuchi-Care/
 
-## Dados e privacidade
-
-As informações médicas são sensíveis. Uma implementação real deve:
-
-- Solicitar consentimento antes do compartilhamento.
-- Permitir revogar acesso a familiares ou cuidadores.
-- Limitar cada usuário às informações necessárias.
-- Distinguir paciente, cuidador, profissional e administrador.
-- Impedir que familiares editem dados clínicos sem autorização.
-- Registrar acessos e alterações em dados sensíveis.
-- Criptografar dados em trânsito e, quando aplicável, em repouso.
-- Armazenar somente dados necessários ao acompanhamento.
-- Não interpretar dados observacionais como diagnóstico automático.
-- Aplicar as regras locais de proteção de dados e saúde.
-
 ---
 
-## Próximos passos
+## Licença
 
-### Curto praz
+Este projeto está licenciado sob a [MIT License](./LICENSE).
