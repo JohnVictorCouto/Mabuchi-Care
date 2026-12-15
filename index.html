@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <title>Mabuchi Care</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <button class="sidebar-close" id="sidebarClose" aria-label="Fechar menu">&times;</button>
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M16 5v22M5 16h22"/><circle cx="16" cy="16" r="10"/></svg>
+            </div>
+            <div>
+                <strong>Mabuchi</strong>
+                <span>Care</span>
+            </div>
+        </div>
+
+        <nav class="nav" aria-label="Navegação principal">
+            <button class="nav-item active" data-view="dashboard"><span class="nav-icon">01</span><span>Dashboard</span></button>
+            <button class="nav-item" data-view="profile"><span class="nav-icon">02</span><span>Patient Profile</span></button>
+            <button class="nav-item" data-view="medical"><span class="nav-icon">03</span><span>Medical Profile</span></button>
+            <button class="nav-item" data-view="medications"><span class="nav-icon">04</span><span>Medications</span></button>
+            <button class="nav-item" data-view="monitoring"><span class="nav-icon">05</span><span>Tremor Monitoring</span></button>
+            <button class="nav-item" data-view="activities"><span class="nav-icon">06</span><span>Daily Activities</span></button>
+            <button class="nav-item" data-view="family"><span class="nav-icon">07</span><span>Family &amp; Caregivers</span></button>
+            <button class="nav-item" data-view="reports"><span class="nav-icon">08</span><span>Health Reports</span></button>
+            <button class="nav-item" data-view="notifications"><span class="nav-icon">09</span><span>Notifications</span><b class="nav-badge">3</b></button>
+            <button class="nav-item" data-view="privacy"><span class="nav-icon">10</span><span>Privacy &amp; Settings</span></button>
+            <button class="nav-item" data-view="tutorial"><span class="nav-icon">11</span><span>Tutorial</span></button>
+        </nav>
+
+        <div class="caregiver-card">
+            <div class="avatar">AC</div>
+            <div>
+                <strong>Ana Costa</strong>
+                <span>Caregiver</span>
+            </div>
+            <button aria-label="Menu da cuidadora">•••</button>
+        </div>
+    </aside>
+
+    <div class="app-shell">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="patient-switcher">
+                <span>Patient</span>
+                <strong>Ricardo Mendes</strong>
+                <b>⌄</b>
+            </div>
+            <div class="topbar-actions">
+                <label class="language-select" aria-label="Language">
+                    <span>🌐</span>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="ja">日本語</option>
+                    </select>
+                </label>
+                <button class="icon-button" id="notificationButton" aria-label="Notificações">
+                    <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                    <span></span>
+                </button>
+                <div class="top-avatar">RM</div>
+            </div>
+        </header>
+
+        <main id="mainContent">
+            <section class="view active" id="view-dashboard">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Monday, 15 Dec 2026</p>
+                        <h1>Good morning, Ricardo</h1>
+                    </div>
+                    <button class="primary-button" id="startSession">+ Start glove session</button>
+                </div>
+
+                <div class="alert-banner">
+                    <div class="alert-icon">✓</div>
+                    <div>
+                        <strong>Daily wellbeing check completed</strong>
+                        <span>No urgent changes detected. Your next medication is due at 13:00.</span>
+                    </div>
+                    <button aria-label="Fechar aviso">&times;</button>
+                </div>
+
+                <div class="metric-grid">
+                    <article class="metric-card">
+                        <div class="metric-top"><span>Glove usage</span><b class="status-dot teal"></b></div>
+                        <strong>42 min</strong>
+                        <p><span class="trend up">↑ 12%</span> vs. last week</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-top"><span>Estimated tremor reduction</span><b class="status-dot blue"></b></div>
+                        <strong>38%</strong>
+                        <p><span class="trend up">↑ 6%</span> after stabilization</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-top"><span>Average tremor frequency</span><b class="status-dot amber"></b></div>
+                        <strong>4.8 Hz</strong>
+                        <p>Stable range over 7 days</p>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-top"><span>Independence score</span><b class="status-dot violet"></b></div>
+                        <strong>82%</strong>
+                        <p><span class="trend up">↑ 4%</span> this month</p>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel tremor-panel">
+                        <div class="panel-heading">
+                            <div><p class="panel-kicker">Tremor trend</p><h2>Last 7 days</h2></div>
+                            <select aria-label="Selecionar período"><option>Weekly</option><option>Monthly</option></select>
+                        </div>
+                        <div class="chart-wrap">
+                            <div class="chart-y"><span>6 Hz</span><span>4 Hz</span><span>2 Hz</span><span>0 Hz</span></div>
+                            <svg class="line-chart" viewBox="0 0 600 220" role="img" aria-label="Tendência de tremor dos últimos sete dias">
+                                <g class="grid-lines"><line x1="0" y1="20" x2="600" y2="20"/><line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="140" x2="600" y2="140"/><line x1="0" y1="200" x2="600" y2="200"/></g>
+                                <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2aa7a1" stop-opacity=".24"/><stop offset="100%" stop-color="#2aa7a1" stop-opacity="0"/></linearGradient></defs>
+                                <path class="chart-area" d="M15 145 C65 125,85 140,125 118 S190 96,225 112 S290 85,335 98 S405 72,445 82 S520 62,585 74 L585 200 L15 200 Z"/>
+                                <path class="chart-line" d="M15 145 C65 125,85 140,125 118 S190 96,225 112 S290 85,335 98 S405 72,445 82 S520 62,585 74"/>
+                                <g class="chart-dots"><circle cx="15" cy="145" r="5"/><circle cx="125" cy="118" r="5"/><circle cx="225" cy="112" r="5"/><circle cx="335" cy="98" r="5"/><circle cx="445" cy="82" r="5"/><circle cx="585" cy="74" r="5"/></g>
+                            </svg>
+                            <div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                        </div>
+                    </article>
+
+                    <article class="panel activities-panel">
+                        <div class="panel-heading"><div><p class="panel-kicker">Today</p><h2>Daily activities</h2></div><button class="text-button" data-view-link="activities">View all</button></div>
+                        <div class="activity-list">
+                            <div class="activity-row"><span class="activity-icon">🍽</span><div><strong>Eating</strong><span>Independent</span></div><b class="level good">Good</b></div>
+                            <div class="activity-row"><span class="activity-icon">✎</span><div><strong>Writing</strong><span>With difficulty</span></div><b class="level watch">Watch</b></div>
+                            <div class="activity-row"><span class="activity-icon">☕</span><div><strong>Holding a cup</strong><span>Independent</span></div><b class="level good">Good</b></div>
+                            <div class="activity-row"><span class="activity-icon">👕</span><div><strong>Dressing</strong><span>Needs assistance</span></div><b class="level assist">Assist</b></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid lower">
+                    <article class="panel session-panel">
+                        <div class="panel-heading"><div><p class="panel-kicker">Latest session</p><h2>Gyro Glove · Morning</h2></div><b class="status-pill">Completed</b></div>
+                        <div class="session-content">
+                            <div class="session-ring"><div><strong>38%</strong><span>reduction</span></div></div>
+                            <div class="session-stats">
+                                <div><span>Duration</span><strong>24 min</strong></div>
+                                <div><span>Max amplitude</span><strong>2.1°</strong></div>
+                                <div><span>Dominant frequency</span><strong>4.6 Hz</strong></div>
+                                <div><span>Device</span><strong>GG-001</strong></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel medication-panel">
+                        <div class="panel-heading"><div><p class="panel-kicker">Medication</p><h2>Next doses</h2></div><button class="text-button" data-view-link="medications">View all</button></div>
+                        <div class="dose-list">
+                            <div class="dose-row"><time>13:00</time><div><strong>Levodopa</strong><span>100 mg · after lunch</span></div><button aria-label="Marcar como administrado">○</button></div>
+                            <div class="dose-row"><time>18:30</time><div><strong>Levodopa</strong><span>100 mg · after dinner</span></div><button aria-label="Marcar como administrado">○</button></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="view-profile">
+                <div class="page-heading"><div><p class="eyebrow">Patient information</p><h1>Patient Profile</h1></div><button class="primary-button" id="saveProfile">Save changes</button></div>
+                <div class="profile-layout">
+                    <article class="panel profile-card">
+                        <div class="large-avatar">RM</div>
+                        <h2>Ricardo Mendes</h2>
+                        <p>Patient ID · MC-001284</p>
+                        <button class="secondary-button">Change photograph</button>
+                    </article>
+                    <article class="panel form-panel">
+                        <h2>Personal information</h2>
+                        <form class="form-grid">
+                            <label><span>Full name</span><input value="Ricardo Mendes"></label>
+                            <label><span>Date of birth</span><input type="date" value="1958-04-17"></label>
+                            <label><span>Phone</span><input value="+55 11 98888-8821"></label>
+                            <label><span>Email</span><input type="email" value="ricardo.mendes@email.com"></label>
+                            <label><span>Dominant hand</span><select><option>Right</option><option>Left</option></select></label>
+                            <label><span>Glove hand</span><select><option>Right</option><option>Left</option></select></label>
+                            <label class="full"><span>Address</span><input value="Rua das Palmeiras, 221 - São Paulo, SP"></label>
+                            <label class="full"><span>Living situation</span><select><option>Mora com familiares</option><option>Mora sozinho</option><option>Cuidador</option><option>Instituição de cuidados</option></select></label>
+                        </form>
+                        <h2 class="form-section">Emergency contact</h2>
+                        <form class="form-grid">
+                            <label><span>Contact name</span><input value="Ana Costa"></label>
+                            <label><span>Relationship</span><input value="Daughter"></label>
+                            <label><span>Phone</span><input value="+55 11 97777-6610"></label>
+                        </form>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="view-medical">
+                <div class="page-heading"><div><p class="eyebrow">Clinical information</p><h1>Medical Profile</h1></div><button class="primary-button" id="saveMedical">Save changes</button></div>
+                <div class="content-grid">
+                    <article class="panel form-panel">
+                        <h2>Conditions</h2>
+                        <form class="form-grid">
+                            <label class="full"><span>Main diagnosis</span><input value="Parkinson's disease"></label>
+                            <label><span>Diagnosis date</span><input type="date" value="2021-08-12"></label>
+                            <label><span>Affected side</span><select><option>Right</option><option>Left</option><option>Both</option></select></label>
+                            <label><span>Mobility level</span><select><option>Moderate difficulty</option><option>Independent</option><option>High difficulty</option></select></label>
+                            <label><span>History of falls</span><select><option>Occasional</option><option>No</option><option>Frequent</option></select></label>
+                            <label class="full"><span>Other conditions</span><textarea>Arterial hypertension</textarea></label>
+                        </form>
+                    </article>
+                    <article class="panel form-panel symptom-panel">
+                        <h2>Reported symptoms</h2>
+                        <p class="note">Information reported by the patient or caregiver. It does not represent a medical diagnosis.</p>
+                        <div class="symptom-grid">
+                            <label><input type="checkbox" checked><span>Rest tremor</span></label>
+                            <label><input type="checkbox" checked><span>Movement tremor</span></label>
+                            <label><input type="checkbox"><span>Muscle rigidity</span></label>
+                            <label><input type="checkbox" checked><span>Slowness</span></label>
+                            <label><input type="checkbox"><span>Coordination difficulty</span></label>
+                            <label><input type="checkbox" checked><span>Balance difficulty</span></label>
+                        </div>
+                        <div class="severity">
+                            <span>Perceived intensity</span>
+                            <div><b>1</b><input type="range" min="1" max="5" value="3"><b>5</b></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="view" id="view-medications">
+                <div class="page-heading"><div><p class="eyebrow">Prescribed treatments</p><h1>Medications</h1></div><button class="primary-button">+ Add medication</button></div>
+                <div class="medication-list">
+                    <article class="panel med-card"><div class="med-icon">Rx</div><div class="med-info"><h2>Levodopa</h2><p>100 mg · 3 times per day</p><span>13:00, 18:30, 22:00</span></div><div class="med-status"><b>Active</b><button>•••</button></div></article>
+                    <article class="panel med-card"><div class="med-icon">Rx</div><div class="med-info"><h2>Losartan</h2><p>50 mg · 1 time per day</p><span>08:00 · as prescribed</span></div><div class="med-status"><b>Active</b><button>•••</button></div></article>
+                </div>
+                <div class="panel dosage-timeline"><div class="panel-heading"><div><p class="panel-kicker">Today</p><h2>Medication timeline</h2></div></div><div class="timeline-row"><time>08:00</time><span class="timeline-dot taken"></span><div><strong>Losartan</strong><p>50 mg · Taken</p></div></div><div class="timeline-row"><time>13:00</time><span class="timeline-dot next"></span><div><strong>Levodopa</strong><p>100 mg · Next dose</p></div></div><div class="timeline-row"><time>18:30</time><span class="timeline-dot"></span><div><strong>Levodopa</strong><p>100 mg · Scheduled</p></div></div></div>
+            </section>
+
+            <section class="view" id="view-monitoring">
+                <div class="page-heading"><div><p class="eyebrow">Gyro Glove data</p><h1>Tremor Monitoring</h1></div><button class="primary-button">Export observations</button></div>
+                <div class="metric-grid monitoring-metrics">
+                    <article class="metric-card"><div class="metric-top"><span>Dominant frequency</span></div><strong>4.8 Hz</strong><p>Range: 3.9–5.6 Hz</p></article>
+                    <article class="metric-card"><div class="metric-top"><span>Mean amplitude</span></div><strong>2.4°</strong><p>↓ 18% in 30 days</p></article>
+                    <article class="metric-card"><div class="metric-top"><span>Sessions</span></div><strong>18</strong><p>Last 30 days</p></article>
+                    <article class="metric-card"><div class="metric-top"><span>Usage time</span></div><strong>7h 36m</strong><p>Across completed sessions</p></article>
+                </div>
+                <article class="panel monitoring-chart"><div class="panel-heading"><div><p class="panel-kicker">Observational trend</p><h2>Tremor frequency</h2></div><div class="period-tabs"><button class="active">7D</button><button>30D</button><button>6M</button></div></div><div class="bars"><div style="--h:56%"><span>Mon</span></div><div style="--h:68%"><span>Tue</span></div><div style="--h:61%"><span>Wed</span></div><div style="--h:74%"><span>Thu</span></div><div style="--h:57%"><span>Fri</span></div><div style="--h:49%"><span>Sat</span></div><div style="--h:45%"><span>Sun</span></div></div></article>
+            </section>
+
+            <section class="view" id="view-activities">
+                <div class="page-heading"><div><p class="eyebrow">Independence assessment</p><h1>Daily Activities</h1></div><button class="primary-button" id="copyAssessment">Copy assessment</button></div>
+                <article class="panel activities-assessment">
+                    <div class="assessment-heading"><h2>Daily Living Assessment</h2><p>Evaluate how the patient completed each activity today.</p></div>
+                    <div class="assessment-table">
+                        <div class="assessment-row header"><span>Activity</span><span>Independent</span><span>Difficult</span><span>Needs help</span></div>
+                        <div class="assessment-row"><strong>Eating</strong><label><input type="radio" name="eat" checked></label><label><input type="radio" name="eat"></label><label><input type="radio" name="eat"></label></div>
+                        <div class="assessment-row"><strong>Writing</strong><label><input type="radio" name="write"></label><label><input type="radio" name="write" checked></label><label><input type="radio" name="write"></label></div>
+                        <div class="assessment-row"><strong>Holding a cup</strong><label><input type="radio" name="cup" checked></label><label><input type="radio" name="cup"></label><label><input type="radio" name="cup"></label></div>
+                        <div class="assessment-row"><strong>Using cutlery</strong><label><input type="radio" name="cutlery"></label><label><input type="radio" name="cutlery" checked></label><label><input type="radio" name="cutlery"></label></div>
+                        <div class="assessment-row"><strong>Dressing</strong><label><input type="radio" name="dress"></label><label><input type="radio" name="dress"></label><label><input type="radio" name="dress" checked></label></div>
+                        <div class="assessment-row"><strong>Personal hygiene</strong><label><input type="radio" name="hygiene" checked></label><label><input type="radio" name="hygiene"></label><label><input type="radio" name="hygiene"></label></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="view" id="view-family">
+                <div class="page-heading"><div><p class="eyebrow">Authorized contacts</p><h1>Family &amp; Caregivers</h1></div><button class="primary-button">+ Add caregiver</button></div>
+                <div class="family-grid">
+                    <article class="panel caregiver-profile"><div class="care-avatar">AC</div><div><h2>Ana Costa</h2><p>Daughter · Primary caregiver</p></div><b class="status-pill">Authorized</b><button class="icon-more">•••</button></article>
+                    <article class="panel permissions-panel"><h2>Family access</h2><div class="permission-row"><span>View glove usage history</span><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><span>View tremor trends</span><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><span>Receive alerts</span><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><span>Edit medical information</span><label class="toggle"><input type="checkbox"><i></i></label></div></article>
+                </div>
+            </section>
+
+            <section class="view" id="view-reports">
+                <div class="page-heading"><div><p class="eyebrow">Patient observations</p><h1>Health Reports</h1></div><button class="primary-button" id="exportReport">Export PDF</button></div>
+                <article class="panel report-list"><div class="report-row"><div class="report-icon">PDF</div><div><h2>December health summary</h2><p>Generated 15 Dec 2026 · 12 observations</p></div><button>Download</button></div><div class="report-row"><div class="report-icon">PDF</div><div><h2>November activity assessment</h2><p>Generated 30 Nov 2026 · 6 activities</p></div><button>Download</button></div><div class="report-row"><div class="report-icon">PDF</div><div><h2>October glove usage report</h2><p>Generated 31 Oct 2026 · 14 sessions</p></div><button>Download</button></div></article>
+            </section>
+
+            <section class="view" id="view-notifications">
+                <div class="page-heading"><div><p class="eyebrow">Attention center</p><h1>Notifications</h1></div><button class="secondary-button" id="markRead">Mark all as read</button></div>
+                <article class="panel notification-list"><div class="notification-row unread"><b>1</b><div><strong>Medication reminder</strong><p>Levodopa is scheduled for 13:00.</p><span>10 minutes ago</span></div></div><div class="notification-row unread"><b>2</b><div><strong>New glove session recorded</strong><p>Morning stabilization session was completed.</p><span>1 hour ago</span></div></div><div class="notification-row unread"><b>3</b><div><strong>Family access authorized</strong><p>Ana Costa can view trends and notifications.</p><span>Yesterday</span></div></div></article>
+            </section>
+
+            <section class="view" id="view-privacy">
+                <div class="page-heading"><div><p class="eyebrow">Consent and security</p><h1>Privacy &amp; Settings</h1></div><button class="primary-button" id="savePrivacy">Save settings</button></div>
+                <div class="content-grid">
+                    <article class="panel privacy-panel"><h2>Data sharing</h2><div class="permission-row"><div><strong>Share with family</strong><p>Allow authorized caregivers to view observations.</p></div><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><div><strong>Share with professionals</strong><p>Permit clinical professionals to access reports.</p></div><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><div><strong>Notifications</strong><p>Receive medication and session reminders.</p></div><label class="toggle"><input type="checkbox" checked><i></i></label></div></article>
+                    <article class="panel privacy-panel"><h2>Consent status</h2><div class="consent-card"><b>✓</b><div><strong>Family access consent</strong><p>Accepted on 10 Dec 2026</p></div></div><div class="consent-card"><b>✓</b><div><strong>Data processing consent</strong><p>Accepted on 10 Dec 2026</p></div></div><button class="secondary-button">Review consent history</button></article>
+                </div>
+            </section>
+
+            <section class="view" id="view-tutorial">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">Complete guide</p>
+                        <h1>Using Mabuchi Care</h1>
+                    </div>
+                    <button class="primary-button" data-view-link="dashboard">Open dashboard</button>
+                </div>
+
+                <article class="panel tutorial-introduction">
+                    <div class="tutorial-progress">
+                        <span>Getting started</span>
+                        <strong>11-step guide</strong>
+                    </div>
+                    <h2>From first login to daily care monitoring</h2>
+                    <p>Use this guide to configure the patient, register medical information, connect daily observations, authorize family access and export a health report.</p>
+                </article>
+
+                <div class="tutorial-layout">
+                    <article class="panel tutorial-steps">
+                        <div class="tutorial-step">
+                            <b>1</b>
+                            <div>
+                                <h2>Select the patient</h2>
+                                <p>Start in the patient switcher at the top of the interface. Confirm that the correct patient is selected before viewing or editing information.</p>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>2</b>
+                            <div>
+                                <h2>Review the Dashboard</h2>
+                                <p>The Dashboard summarizes glove usage, estimated tremor reduction, dominant frequency, independence and upcoming medication times.</p>
+                                <button class="text-button" data-view-link="dashboard">Go to Dashboard</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>3</b>
+                            <div>
+                                <h2>Create or complete the patient profile</h2>
+                                <p>Open <strong>Patient Profile</strong>. Enter the full name, date of birth, contact details, dominant hand, glove hand, address and living situation.</p>
+                                <ol>
+                                    <li>Check the emergency contact and relationship.</li>
+                                    <li>Define whether the patient lives alone, with family, with a caregiver or in a care institution.</li>
+                                    <li>Select <strong>Save changes</strong> after completing the form.</li>
+                                </ol>
+                                <button class="text-button" data-view-link="profile">Open Patient Profile</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>4</b>
+                            <div>
+                                <h2>Register the medical profile</h2>
+                                <p>Open <strong>Medical Profile</strong> and register only information provided by the patient or an authorized health professional.</p>
+                                <ol>
+                                    <li>Add the main diagnosis and diagnosis date.</li>
+                                    <li>Select the affected side and mobility level.</li>
+                                    <li>Mark reported symptoms, such as rest tremor or balance difficulty.</li>
+                                    <li>Set the perceived intensity from 1 to 5.</li>
+                                </ol>
+                                <p class="tutorial-warning"><strong>Clinical boundary:</strong> the application records observations and must not generate diagnoses or prescribe treatments.</p>
+                                <button class="text-button" data-view-link="medical">Open Medical Profile</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>5</b>
+                            <div>
+                                <h2>Add medications and schedule</h2>
+                                <p>Open <strong>Medications</strong>. Add the drug name, dose, frequency, prescription time and prescribing professional.</p>
+                                <p>At the scheduled time, use the medication action to record that the dose was administered. This information provides context for comparing glove sessions, but never changes the prescribed dose.</p>
+                                <button class="text-button" data-view-link="medications">Open Medications</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>6</b>
+                            <div>
+                                <h2>Pair and prepare the Gyro Glove</h2>
+                                <p>Before a session, check the glove device identifier, charge level and the patient’s comfort. Confirm the correct glove hand and place the device according to the project instructions.</p>
+                                <ol>
+                                    <li>Open the Dashboard.</li>
+                                    <li>Select <strong>Start glove session</strong>.</li>
+                                    <li>Keep the patient and device in a safe, seated position.</li>
+                                    <li>Define a start and end time for the session.</li>
+                                    <li>Stop immediately if pain, discomfort or unsafe movement occurs.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>7</b>
+                            <div>
+                                <h2>Review tremor observations</h2>
+                                <p>Open <strong>Tremor Monitoring</strong> to view frequency, amplitude, session duration, usage time and historical trends.</p>
+                                <ol>
+                                    <li>Compare the dominant frequency with the patient's previous sessions.</li>
+                                    <li>Check whether the measurement changed after stabilization.</li>
+                                    <li>Use 7-day, 30-day or 6-month views to observe patterns.</li>
+                                    <li>Record medications, sleep or stressful events in the patient's additional observations.</li>
+                                </ol>
+                                <button class="text-button" data-view-link="monitoring">Open Tremor Monitoring</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>8</b>
+                            <div>
+                                <h2>Complete the Daily Living Assessment</h2>
+                                <p>Open <strong>Daily Activities</strong> and evaluate eating, writing, holding a cup, using cutlery, dressing and personal hygiene.</p>
+                                <p>Choose one of three states: <strong>Independent</strong>, <strong>Difficult</strong> or <strong>Needs help</strong>. Repeat the assessment at consistent times to identify changes in autonomy.</p>
+                                <button class="text-button" data-view-link="activities">Open Daily Activities</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>9</b>
+                            <div>
+                                <h2>Authorize family or caregivers</h2>
+                                <p>Open <strong>Family &amp; Caregivers</strong>. Add the person’s name, relationship and contact information.</p>
+                                <ol>
+                                    <li>Choose the authorized person.</li>
+                                    <li>Enable glove history, tremor trends or alerts independently.</li>
+                                    <li>Keep medical editing disabled unless the caregiver has appropriate authorization.</li>
+                                    <li>Obtain and record the patient’s consent.</li>
+                                </ol>
+                                <p>The patient or an authorized administrator must be able to revoke access at any time.</p>
+                                <button class="text-button" data-view-link="family">Open Family &amp; Caregivers</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>10</b>
+                            <div>
+                                <h2>Configure alerts and privacy</h2>
+                                <p>Open <strong>Notifications</strong> for medication and session alerts. Use <strong>Privacy &amp; Settings</strong> to define consent and data sharing.</p>
+                                <ol>
+                                    <li>Review family and professional access.</li>
+                                    <li>Enable only necessary notifications.</li>
+                                    <li>Check the consent status and date.</li>
+                                    <li>Review the consent history before revoking access.</li>
+                                </ol>
+                                <button class="text-button" data-view-link="privacy">Open Privacy &amp; Settings</button>
+                            </div>
+                        </div>
+
+                        <div class="tutorial-step">
+                            <b>11</b>
+                            <div>
+                                <h2>Export and share a health report</h2>
+                                <p>Open <strong>Health Reports</strong>. Review the summary, daily activities, glove sessions and authorized observations before export.</p>
+                                <ol>
+                                    <li>Confirm the date and report period.</li>
+                                    <li>Download or export the PDF.</li>
+                                    <li>Share only with an authorized professional or caregiver.</li>
+                                    <li>Present the report as observational evidence, not as an automatic diagnosis.</li>
+                                </ol>
+                                <button class="text-button" data-view-link="reports">Open Health Reports</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="tutorial-sidebar">
+                        <article class="panel daily-checklist">
+                            <h2>Daily care checklist</h2>
+                            <label><input type="checkbox"><span>Confirm the patient and device</span></label>
+                            <label><input type="checkbox"><span>Complete the wellbeing check</span></label>
+                            <label><input type="checkbox"><span>Check the medication schedule</span></label>
+                            <label><input type="checkbox"><span>Complete a glove session</span></label>
+                            <label><input type="checkbox"><span>Evaluate daily activities</span></label>
+                            <label><input type="checkbox"><span>Review family alerts</span></label>
+                        </article>
+
+                        <article class="panel tutorial-faq">
+                            <h2>Important questions</h2>
+                            <details open>
+                                <summary>Does Mabuchi Care diagnose Parkinson’s disease?</summary>
+                                <p>No. It organizes informed conditions and observational measurements.</p>
+                            </details>
+                            <details>
+                                <summary>Can a family member edit medical records?</summary>
+                                <p>Only with explicit authorization, and this is separate from read-only access.</p>
+                            </details>
+                            <details>
+                                <summary>Can tremor data be used during a consultation?</summary>
+                                <p>Yes. The report should support professional evaluation and not replace it.</p>
+                            </details>
+                            <details>
+                                <summary>Can family access be revoked?</summary>
+                                <p>Yes. Consent and permissions must be configurable and revocable.</p>
+                            </details>
+                        </article>
+
+                        <article class="panel tutorial-safety">
+                            <b>Safety reminder</b>
+                            <p>Stop glove use if the patient reports pain or discomfort. Medication doses must follow the authorized prescription.</p>
+                        </article>
+                    </aside>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
