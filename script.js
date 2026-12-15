@@ -39,6 +39,7 @@ function openContentModal(title, kicker, html) {
     contentModalBody.innerHTML = html;
     contentModal.classList.add("open");
     contentModal.setAttribute("aria-hidden", "false");
+    applyLanguage(document.documentElement.lang === "ja" ? "ja" : "en");
 }
 
 function closeContentModal() {
@@ -58,6 +59,7 @@ function applyAriaLabels(language) {
 function applyLanguage(language) {
     document.documentElement.lang = language;
     languageSelect.value = language;
+    if (typeof authLanguageSelect !== "undefined") authLanguageSelect.value = language;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
 
@@ -70,6 +72,12 @@ function applyLanguage(language) {
         const translated = language === "en" ? null : labels[trimmed];
         node.textContent = translated ? original.replace(trimmed, translated) : original;
     }
+
+    document.querySelectorAll("[placeholder]").forEach((element) => {
+        const original = element.dataset.originalPlaceholder || element.getAttribute("placeholder");
+        element.dataset.originalPlaceholder = original;
+        element.setAttribute("placeholder", language === "ja" ? (labels[original] || original) : original);
+    });
 
     applyAriaLabels(language);
     try { localStorage.setItem("mabuchi-language", language); } catch {}
@@ -550,7 +558,7 @@ function enterApplication(message) {
 
 loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    enterApplication("Welcome back, Ana.");
+    enterApplication("Welcome back, Emily.");
 });
 registerForm.addEventListener("submit", (event) => {
     event.preventDefault();
