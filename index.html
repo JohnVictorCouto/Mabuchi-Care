@@ -49,7 +49,7 @@
                         <p class="eyebrow">Welcome back</p>
                         <h2>Sign in to Mabuchi Care</h2>
                     </div>
-                    <label><span>Email address</span><input type="email" name="email" value="ana.costa@email.com" autocomplete="email" required></label>
+                    <label><span>Email address</span><input type="email" name="email" value="emily.carter@email.com" autocomplete="email" required></label>
                     <label><span>Password</span><span class="password-field"><input type="password" name="password" value="prototype" autocomplete="current-password" required><button type="button" class="password-toggle" aria-label="Show password">Show</button></span></label>
                     <div class="auth-options">
                         <label class="auth-check"><input type="checkbox" checked><span>Remember me</span></label>
@@ -83,7 +83,7 @@
     </section>
 
     <aside class="sidebar" id="sidebar">
-        <button class="sidebar-close" id="sidebarClose" aria-label="Fechar menu">&times;</button>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
         <div class="brand">
             <div class="brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 32 32"><path d="M16 5v22M5 16h22"/><circle cx="16" cy="16" r="10"/></svg>
@@ -94,7 +94,7 @@
             </div>
         </div>
 
-        <nav class="nav" aria-label="Navegação principal">
+        <nav class="nav" aria-label="Primary navigation">
             <button class="nav-item active" data-view="dashboard"><span class="nav-icon">01</span><span>Dashboard</span></button>
             <button class="nav-item" data-view="profile"><span class="nav-icon">02</span><span>Patient Profile</span></button>
             <button class="nav-item" data-view="medical"><span class="nav-icon">03</span><span>Medical Profile</span></button>
@@ -109,23 +109,23 @@
         </nav>
 
         <div class="caregiver-card">
-            <div class="avatar">AC</div>
+            <div class="avatar">EC</div>
             <div>
-                <strong>Ana Costa</strong>
+                <strong>Emily Carter</strong>
                 <span>Caregiver</span>
             </div>
-            <button id="caregiverMenu" aria-label="Menu da cuidadora">•••</button>
+            <button id="caregiverMenu" aria-label="Caregiver menu">•••</button>
         </div>
     </aside>
 
     <div class="app-shell">
         <header class="topbar">
-            <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">
+            <button class="menu-button" id="menuButton" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
-            <button class="patient-switcher" type="button" aria-label="Selecionar paciente">
+            <button class="patient-switcher" type="button" aria-label="Select patient">
                 <span>Patient</span>
-                <strong>Ricardo Mendes</strong>
+                <strong>Michael Reed</strong>
                 <b>⌄</b>
             </button>
             <div class="topbar-actions">
@@ -139,11 +139,11 @@
                         <option value="ja">日本語</option>
                     </select>
                 </label>
-                <button class="icon-button" id="notificationButton" aria-label="Notificações">
+                <button class="icon-button" id="notificationButton" aria-label="Notifications">
                     <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
                     <span></span>
                 </button>
-                <div class="top-avatar">RM</div>
+                <div class="top-avatar">MR</div>
             </div>
         </header>
 
@@ -163,7 +163,7 @@
                         <strong>Daily wellbeing check completed</strong>
                         <span>No urgent changes detected. Your next medication is due at 13:00.</span>
                     </div>
-                    <button aria-label="Fechar aviso">&times;</button>
+                    <button aria-label="Close alert">&times;</button>
                 </div>
 
                 <div class="sync-strip">
@@ -198,11 +198,11 @@
                     <article class="panel tremor-panel">
                         <div class="panel-heading">
                             <div><p class="panel-kicker">Tremor trend</p><h2>Last 7 days</h2></div>
-                            <select aria-label="Selecionar período"><option>Weekly</option><option>Monthly</option></select>
+                            <select aria-label="Select period"><option>Weekly</option><option>Monthly</option></select>
                         </div>
                         <div class="chart-wrap">
                             <div class="chart-y"><span>6 Hz</span><span>4 Hz</span><span>2 Hz</span><span>0 Hz</span></div>
-                            <svg class="line-chart" viewBox="0 0 600 220" role="img" aria-label="Tendência de tremor dos últimos sete dias">
+                            <svg class="line-chart" viewBox="0 0 600 220" role="img" aria-label="Tremor trend over the last seven days">
                                 <g class="grid-lines"><line x1="0" y1="20" x2="600" y2="20"/><line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="140" x2="600" y2="140"/><line x1="0" y1="200" x2="600" y2="200"/></g>
                                 <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2aa7a1" stop-opacity=".24"/><stop offset="100%" stop-color="#2aa7a1" stop-opacity="0"/></linearGradient></defs>
                                 <path class="chart-area" d="M15 145 C65 125,85 140,125 118 S190 96,225 112 S290 85,335 98 S405 72,445 82 S520 62,585 74 L585 200 L15 200 Z"/>
@@ -253,25 +253,25 @@
                 <div class="profile-layout">
                     <article class="panel profile-card">
                         <div class="large-avatar">RM</div>
-                        <h2>Ricardo Mendes</h2>
+                        <h2>Michael Reed</h2>
                         <p>Patient ID · MC-001284</p>
                         <button class="secondary-button">Change photograph</button>
                     </article>
                     <article class="panel form-panel">
                         <h2>Personal information</h2>
                         <form class="form-grid">
-                            <label><span>Full name</span><input value="Ricardo Mendes"></label>
+                            <label><span>Full name</span><input value="Michael Reed"></label>
                             <label><span>Date of birth</span><input type="date" value="1958-04-17"></label>
                             <label><span>Phone</span><input value="+55 11 98888-8821"></label>
                             <label><span>Email</span><input type="email" value="ricardo.mendes@email.com"></label>
                             <label><span>Dominant hand</span><select><option>Right</option><option>Left</option></select></label>
                             <label><span>Glove hand</span><select><option>Right</option><option>Left</option></select></label>
-                            <label class="full"><span>Address</span><input value="Rua das Palmeiras, 221 - São Paulo, SP"></label>
-                            <label class="full"><span>Living situation</span><select><option>Mora com familiares</option><option>Mora sozinho</option><option>Cuidador</option><option>Instituição de cuidados</option></select></label>
+                            <label class="full"><span>Address</span><input value="221 Palm Avenue, Portland, OR"></label>
+                            <label class="full"><span>Living situation</span><select><option>Lives with family</option><option>Lives alone</option><option>Caregiver support</option><option>Care facility</option></select></label>
                         </form>
                         <h2 class="form-section">Emergency contact</h2>
                         <form class="form-grid">
-                            <label><span>Contact name</span><input value="Ana Costa"></label>
+                            <label><span>Contact name</span><input value="Emily Carter"></label>
                             <label><span>Relationship</span><input value="Daughter"></label>
                             <label><span>Phone</span><input value="+55 11 97777-6610"></label>
                         </form>
@@ -378,7 +378,7 @@
             <section class="view" id="view-family">
                 <div class="page-heading"><div><p class="eyebrow">Authorized contacts</p><h1>Family &amp; Caregivers</h1></div><button class="primary-button">+ Add caregiver</button></div>
                 <div class="family-grid">
-                    <article class="panel caregiver-profile"><div class="care-avatar">AC</div><div><h2>Ana Costa</h2><p>Daughter · Primary caregiver</p></div><b class="status-pill">Authorized</b><button class="icon-more">•••</button></article>
+                    <article class="panel caregiver-profile"><div class="care-avatar">EC</div><div><h2>Emily Carter</h2><p>Daughter · Primary caregiver</p></div><b class="status-pill">Authorized</b><button class="icon-more">•••</button></article>
                     <article class="panel permissions-panel"><h2>Family access</h2><div class="permission-row"><span>View glove usage history</span><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><span>View tremor trends</span><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><span>Receive alerts</span><label class="toggle"><input type="checkbox" checked><i></i></label></div><div class="permission-row"><span>Edit medical information</span><label class="toggle"><input type="checkbox"><i></i></label></div></article>
                 </div>
             </section>
@@ -390,7 +390,7 @@
 
             <section class="view" id="view-notifications">
                 <div class="page-heading"><div><p class="eyebrow">Attention center</p><h1>Notifications</h1></div><button class="secondary-button" id="markRead">Mark all as read</button></div>
-                <article class="panel notification-list"><div class="notification-row unread"><b>1</b><div><strong>Medication reminder</strong><p>Levodopa is scheduled for 13:00.</p><span>10 minutes ago</span></div></div><div class="notification-row unread"><b>2</b><div><strong>New glove session recorded</strong><p>Morning stabilization session was completed.</p><span>1 hour ago</span></div></div><div class="notification-row unread"><b>3</b><div><strong>Family access authorized</strong><p>Ana Costa can view trends and notifications.</p><span>Yesterday</span></div></div></article>
+                <article class="panel notification-list"><div class="notification-row unread"><b>1</b><div><strong>Medication reminder</strong><p>Levodopa is scheduled for 13:00.</p><span>10 minutes ago</span></div></div><div class="notification-row unread"><b>2</b><div><strong>New glove session recorded</strong><p>Morning stabilization session was completed.</p><span>1 hour ago</span></div></div><div class="notification-row unread"><b>3</b><div><strong>Family access authorized</strong><p>Emily Carter can view trends and notifications.</p><span>Yesterday</span></div></div></article>
             </section>
 
             <section class="view" id="view-privacy">
