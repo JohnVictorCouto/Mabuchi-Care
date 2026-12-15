@@ -88,10 +88,6 @@
 .auth-kicker { margin: 0 0 14px; color: #abd1ca; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
 .auth-showcase h1 { position: relative; z-index: 1; margin: 0; color: #fff; font-size: clamp(38px, 5vw, 62px); line-height: 1.02; letter-spacing: -2.5px; }
 .auth-description { max-width: 480px; margin: 22px 0 34px; color: #d1e3df; font-size: 14.5px; line-height: 1.7; }
-.auth-highlights { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.auth-highlights div { display: grid; min-height: 82px; align-content: center; border: 1px solid rgba(255,255,255,.11); border-radius: 10px; padding: 12px; background: rgba(255,255,255,.06); }
-.auth-highlights b { font-family: "Manrope", sans-serif; font-size: 20px; }
-.auth-highlights span { margin-top: 4px; color: #bfd7d2; font-size: 9.5px; line-height: 1.35; }
 .auth-card { border: 1px solid rgba(215,226,222,.9); border-radius: 16px; padding: 18px 28px 26px; background: rgba(255,255,255,.94); box-shadow: 0 20px 55px rgba(31,78,68,.11); }
 .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
 .auth-tabs button { height: 48px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; }
@@ -648,7 +644,6 @@ h2 { margin: 0; font-size: 16px; }
     .auth-showcase { min-height: 220px; padding: 28px; }
     .auth-showcase h1 { font-size: 36px; }
     .auth-description { margin: 14px 0 18px; }
-    .auth-highlights { display: none; }
     .auth-card { width: 100%; max-width: 520px; justify-self: center; }
     body.sidebar-open::after {
         content: "";
