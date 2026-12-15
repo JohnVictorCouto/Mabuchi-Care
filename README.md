@@ -22,9 +22,6 @@ A interface organiza dados pessoais, condições clínicas, medicamentos, sessõ
 - [Dados e persistência](#dados-e-persistência)
 - [Privacidade e segurança](#privacidade-e-segurança)
 - [Limitações atuais](#limitações-atuais)
-- [Próximos passos](#próximos-passos)
-- [Modelo de dados sugerido](#modelo-de-dados-sugerido)
-- [Contribuição](#contribuição)
 - [Licença](#licença)
 
 ---
