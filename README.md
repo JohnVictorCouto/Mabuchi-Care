@@ -39,7 +39,7 @@ The separate `simulation/` directory contains the Gyro Glove 3D tremor simulatio
 The simulation is a standalone, interactive 3D comparison of two hands:
 
 - A beige hand with visible tremor and no glove.
-- A dark-gray hand with simulated glove stabilization.
+- A dark-gray hand with simulated glove stabilization and partially exposed finger tips.
 
 Use the **Tremor intensity** slider to adjust the input from 1 to 10, and use **Pause animation** to stop or resume the movement. The page shows live angle readouts and derived peak-angle calculations, and includes the mathematical model used for the animation.
 
