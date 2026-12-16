@@ -174,10 +174,10 @@
       <article class="hand-card glove-card">
         <div class="card-head">
           <div class="card-title"><span class="dot"></span>DARK GRAY HAND · WITH GLOVE</div>
-          <span class="tag">STABILIZATION ACTIVE</span>
+          <span class="tag">FINGER TIPS EXPOSED</span>
         </div>
         <div class="canvas-wrap">
-          <canvas class="hand3d" id="gloveCanvas" aria-label="Fully dark gray 3D hand wearing a stabilizing glove"></canvas>
+          <canvas class="hand3d" id="gloveCanvas" aria-label="3D dark gray hand wearing a stabilizing glove with exposed finger tips"></canvas>
           <span class="canvas-caption">3D MODEL · ILLUSTRATIVE STABILIZATION</span>
         </div>
         <div class="card-reading"><strong id="gloveReadout">—</strong><span>live simulated angle</span></div>
@@ -475,6 +475,7 @@
         const skin = dark ? [.205, .218, .232] : [.79, .59, .46];
         const palmColor = dark ? [.17, .183, .198] : [.77, .56, .43];
         const digitColor = dark ? [.22, .232, .247] : [.83, .64, .51];
+        const exposedFingerColor = [.79, .59, .46];
         const assistance = dark ? residualMovement : 1;
         const movement = intensity * assistance;
         const rootX = movement * (.085 * signal + .018 * Math.sin(time * Math.PI * 13.6 + .3));
@@ -514,11 +515,11 @@
           const tip = shakeFinger([finger.tip, finger.y * 1.04, .035], index, 1);
           addSegment(start, middle, r * 1.03, digitColor);
           addSegment(middle, knuckle, r * .91, digitColor);
-          addSegment(knuckle, tip, r * .76, digitColor);
+          addSegment(knuckle, tip, r * .76, dark ? exposedFingerColor : digitColor);
           addSphere(start, [r * 1.02, r * 1.02, r * .88], digitColor);
           addSphere(middle, [r * .94, r * .94, r * .86], digitColor);
-          addSphere(knuckle, [r * .82, r * .82, r * .76], digitColor);
-          addSphere(tip, [r * .76, r * .76, r * .72], digitColor);
+          addSphere(knuckle, [r * .82, r * .82, r * .76], dark ? exposedFingerColor : digitColor);
+          addSphere(tip, [r * .76, r * .76, r * .72], dark ? exposedFingerColor : digitColor);
         });
         const thumbRoot = shakeFinger([-.12, -.46, .06], 4, .18);
         const thumbJoint = shakeFinger([-.55, -.83, .08], 4, .5);
@@ -526,10 +527,10 @@
         const thumbTip = shakeFinger([-1.49, -.62, .08], 4, 1);
         addSegment(thumbRoot, thumbJoint, .19, digitColor);
         addSegment(thumbJoint, thumbTipJoint, .16, digitColor);
-        addSegment(thumbTipJoint, thumbTip, .13, digitColor);
+        addSegment(thumbTipJoint, thumbTip, .13, dark ? exposedFingerColor : digitColor);
         addSphere(thumbJoint, [.18, .18, .15], digitColor);
-        addSphere(thumbTipJoint, [.15, .15, .13], digitColor);
-        addSphere(thumbTip, [.12, .12, .11], digitColor);
+        addSphere(thumbTipJoint, [.15, .15, .13], dark ? exposedFingerColor : digitColor);
+        addSphere(thumbTip, [.12, .12, .11], dark ? exposedFingerColor : digitColor);
 
         if (dark) {
           addSphere([.23, .05, .265], [.65, .48, .09], [.25, .27, .29]);
