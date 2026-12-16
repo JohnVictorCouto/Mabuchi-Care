@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d0ced0">
+  <title>GyroGlove — 3D Tremor Simulation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292b2e;
+      --muted: #65676b;
+      --paper: #d0ced0;
+      --teal: #167968;
+      --orange: #aa5a37;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    .page { width: min(1200px, calc(100% - 36px)); margin: 0 auto; padding: 25px 0 30px; }
+    .header { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+    .brand { color: #333538; font-size: 13px; font-weight: 800; letter-spacing: .16em; }
+    .brand small { display: block; margin-top: 5px; color: #686a6e; font-size: 10px; font-weight: 500; letter-spacing: .1em; }
+    h1 { margin: 0; font-size: clamp(20px, 3vw, 29px); font-weight: 650; letter-spacing: -.035em; }
+    .subtitle { margin: 5px 0 0; color: #65676b; font-size: 12px; }
+
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hand-card {
+      overflow: hidden; border: 1px solid rgba(255,255,255,.66); border-radius: 12px;
+      background: linear-gradient(145deg, #bbb9bc, #a6a4a8 62%, #bdbbbe);
+      box-shadow: 0 8px 22px rgba(58,54,57,.09), inset 0 1px 13px rgba(255,255,255,.22);
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 0; }
+    .card-title { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 750; letter-spacing: .08em; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px rgba(170,90,55,.35); }
+    .glove-card .dot { background: var(--teal); box-shadow: 0 0 8px rgba(22,121,104,.35); }
+    .tag { padding: 5px 8px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; color: #57595c; font-size: 9px; font-weight: 650; letter-spacing: .06em; }
+    .canvas-wrap { position: relative; height: clamp(255px, 33vw, 360px); }
+    canvas.hand3d { display: block; width: 100%; height: 100%; outline: none; }
+    .canvas-caption { position: absolute; bottom: 10px; left: 15px; color: rgba(52,54,57,.8); font-size: 9px; letter-spacing: .1em; pointer-events: none; }
+    .card-reading { display: flex; align-items: baseline; gap: 7px; padding: 0 16px 14px; }
+    .card-reading strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+    .bare-card .card-reading strong { color: #86492f; }
+    .glove-card .card-reading strong { color: #176f61; }
+    .card-reading span { color: #626468; font-size: 10px; }
+
+    .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 13px; }
+    .detail {
+      display: flex; min-height: 70px; align-items: center; gap: 12px; padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.55); border-radius: 9px;
+      background: linear-gradient(145deg, rgba(255,255,255,.3), rgba(170,168,171,.16));
+    }
+    .detail-icon { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid rgba(44,46,49,.24); border-radius: 50%; color: #33363a; }
+    .detail-icon svg { width: 23px; height: 23px; }
+    .detail strong { display: block; font-size: 10px; letter-spacing: .055em; }
+    .detail span { display: block; margin-top: 4px; color: #6a6c70; font-size: 10px; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      margin-top: 13px; padding: 13px 15px; border: 1px solid rgba(255,255,255,.6);
+      border-radius: 10px; background: rgba(241,239,240,.3);
+    }
+    .control-title { font-size: 11px; font-weight: 700; }
+    .control-help { color: #6b6d70; font-size: 10px; }
+    .range-wrap { display: flex; flex: 1 1 180px; align-items: center; gap: 10px; }
+    input[type="range"] { width: 100%; accent-color: #3d665f; cursor: pointer; }
+    .range-value { min-width: 34px; color: #34554f; font-size: 11px; font-weight: 750; text-align: right; }
+    .button {
+      min-height: 34px; padding: 0 12px; border: 1px solid rgba(50,52,55,.25);
+      border-radius: 7px; background: rgba(255,255,255,.28); color: #35373a;
+      font-size: 10px; font-weight: 700; cursor: pointer;
+    }
+    .button:hover { background: rgba(255,255,255,.55); }
+    .status { display: inline-flex; align-items: center; gap: 7px; margin-left: auto; color: #53565a; font-size: 9px; letter-spacing: .06em; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #228b71; }
+    .paused .status-dot { background: #858589; }
+    .calculations {
+      margin-top: 12px; padding: 15px; border: 1px solid rgba(255,255,255,.62);
+      border-radius: 10px; background: rgba(241,239,240,.3);
+    }
+    .calculations-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .calculations h2 { margin: 0; font-size: 12px; letter-spacing: .04em; }
+    .calculations-head p { margin: 0; color: #6b6d70; font-size: 9px; }
+    .calculation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .calculation {
+      min-width: 0; padding: 10px; border: 1px solid rgba(63,65,68,.12);
+      border-radius: 7px; background: rgba(255,255,255,.19);
+    }
+    .calculation-label { color: #66686b; font-size: 9px; line-height: 1.4; }
+    .calculation-value { margin-top: 6px; color: #303235; font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .formula-key { margin-top: 4px; color: #7a7c7f; font-size: 9px; }
+    .calculation-summary { margin: 11px 1px 0; color: #626468; font-size: 9px; line-height: 1.5; }
+    .full-model {
+      margin-top: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.62);
+      border-radius: 10px; background: rgba(241,239,240,.3);
+    }
+    .full-model > summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 15px; cursor: pointer; font-size: 12px; font-weight: 750;
+      list-style: none;
+    }
+    .full-model > summary::-webkit-details-marker { display: none; }
+    .full-model > summary::after { content: "+"; color: #4a605b; font-size: 17px; }
+    .full-model[open] > summary::after { content: "−"; }
+    .model-subtitle { margin-left: auto; color: #707276; font-size: 9px; font-weight: 400; }
+    .model-content { padding: 0 15px 15px; }
+    .model-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .model-block {
+      min-width: 0; padding: 11px; border: 1px solid rgba(63,65,68,.12);
+      border-radius: 7px; background: rgba(255,255,255,.19);
+    }
+    .model-block.wide { grid-column: 1 / -1; }
+    .model-block h3 { margin: 0 0 7px; font-size: 10px; }
+    .model-block p { margin: 5px 0 0; color: #65676b; font-size: 9px; line-height: 1.5; }
+    .equation {
+      display: block; margin: 5px 0; overflow-wrap: anywhere;
+      color: #323438; font-family: "Cambria Math", Cambria, Georgia, serif;
+      font-size: 12px; line-height: 1.55;
+    }
+    .model-foot { margin: 10px 1px 0; color: #65676b; font-size: 9px; line-height: 1.55; }
+    .note { margin: 12px 2px 0; color: #66686b; font-size: 9px; line-height: 1.5; text-align: center; }
+    button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid #176f61; outline-offset: 3px; }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 22px, 520px); padding-top: 18px; }
+      .header { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 15px; }
+      .comparison { grid-template-columns: 1fr; gap: 10px; }
+      .canvas-wrap { height: 250px; }
+      .details { grid-template-columns: 1fr; gap: 7px; }
+      .detail { min-height: 58px; }
+      .status { margin-left: 0; }
+      .calculation-grid { grid-template-columns: repeat(2, 1fr); }
+      .calculations-head { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .model-grid { grid-template-columns: 1fr; }
+      .model-subtitle { margin-left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" id="page">
+    <header class="header">
+      <div>
+        <div class="brand">GYROGLOVE<small>INTERACTIVE 3D SIMULATION</small></div>
+      </div>
+      <div>
+        <h1>Hand Tremor Stabilization</h1>
+        <p class="subtitle">Visual comparison: an unassisted hand and a simulated stabilized hand.</p>
+      </div>
+    </header>
+
+    <section class="comparison" aria-label="3D hand comparison">
+      <article class="hand-card bare-card">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span>BEIGE HAND · NO GLOVE</div>
+          <span class="tag">MORE VISIBLE TREMOR</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas class="hand3d" id="bareCanvas" aria-label="3D beige hand trembling without a glove"></canvas>
+          <span class="canvas-caption">3D MODEL · SIMULATED MOVEMENT</span>
+        </div>
+        <div class="card-reading"><strong id="bareReadout">—</strong><span>live simulated angle</span></div>
+      </article>
+      <article class="hand-card glove-card">
+        <div class="card-head">
+          <div class="card-title"><span class="dot"></span>DARK GRAY HAND · WITH GLOVE</div>
+          <span class="tag">STABILIZATION ACTIVE</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas class="hand3d" id="gloveCanvas" aria-label="Fully dark gray 3D hand wearing a stabilizing glove"></canvas>
+          <span class="canvas-caption">3D MODEL · ILLUSTRATIVE STABILIZATION</span>
+        </div>
+        <div class="card-reading"><strong id="gloveReadout">—</strong><span>live simulated angle</span></div>
+      </article>
+    </section>
+
+    <section class="details" aria-label="Illustrated glove components">
+      <article class="detail">
+        <div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></div>
+        <div><strong>HAND STABILIZER</strong><span>Circular module on the palm</span></div>
+      </article>
+      <article class="detail">
+        <div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="5" stroke="currentColor" stroke-width="2"/><path d="M8 7v10m8-10v10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <div><strong>COMPACT MOTOR MODULE</strong><span>Illustrative glove component</span></div>
+      </article>
+      <article class="detail">
+        <div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="4" stroke="currentColor" stroke-width="2"/><path d="m8 12 2-3 2 6 2-5 2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><strong>WRIST TRACKER</strong><span>Illustrative wrist display</span></div>
+      </article>
+    </section>
+
+    <section class="controls" aria-label="Simulation controls">
+      <div><div class="control-title">Tremor intensity</div><div class="control-help">Adjust the movement for comparison</div></div>
+      <div class="range-wrap">
+        <input id="intensity" type="range" min="1" max="10" value="6" aria-label="Tremor intensity">
+        <span class="range-value" id="rangeValue">60%</span>
+      </div>
+      <button class="button" id="pauseButton" type="button">Pause animation</button>
+      <div class="status" id="status"><span class="status-dot"></span><span id="statusText">SIMULATION ACTIVE</span></div>
+    </section>
+    <section class="calculations" aria-labelledby="calculationsTitle">
+      <div class="calculations-head">
+        <h2 id="calculationsTitle">Simulation calculations</h2>
+        <p>Illustrative model inputs and derived peak-angle estimates</p>
+      </div>
+      <div class="calculation-grid">
+        <div class="calculation">
+          <div class="calculation-label">Tremor input</div>
+          <div class="calculation-value" id="calcIntensity">60%</div>
+          <div class="formula-key">I = slider ÷ 10</div>
+        </div>
+        <div class="calculation">
+          <div class="calculation-label">Unassisted peak angle</div>
+          <div class="calculation-value" id="calcBare">0.90°</div>
+          <div class="formula-key">A₀ = 1.50° × I</div>
+        </div>
+        <div class="calculation">
+          <div class="calculation-label">Stabilized peak angle</div>
+          <div class="calculation-value" id="calcGlove">0.18°</div>
+          <div class="formula-key">A₁ = A₀ × 0.20</div>
+        </div>
+        <div class="calculation">
+          <div class="calculation-label">Estimated angle reduction</div>
+          <div class="calculation-value" id="calcReduction">0.72° · 80%</div>
+          <div class="formula-key">ΔA = A₀ − A₁</div>
+        </div>
+      </div>
+      <p class="calculation-summary">Model assumptions: maximum input angle 1.50°, simulated residual movement 20% (80% attenuation), and tremor frequencies of 2.3, 4.2, and 6.8 Hz. These are demonstration parameters, not measured product specifications.</p>
+    </section>
+    <details class="full-model" open>
+      <summary>
+        <span>Full mathematical model</span>
+        <span class="model-subtitle">Equations used by the 3D animation and live readouts</span>
+      </summary>
+      <div class="model-content">
+        <div class="model-grid">
+          <article class="model-block">
+            <h3>1 · Input and time</h3>
+            <span class="equation">I = S / 10, &nbsp; S ∈ {1, 2, …, 10}</span>
+            <span class="equation">t = elapsed simulation time (seconds)</span>
+            <p><i>I</i> is the normalized slider input from 0.1 to 1.0. Time stops advancing while the animation is paused.</p>
+          </article>
+          <article class="model-block">
+            <h3>2 · Composite tremor signal</h3>
+            <span class="equation">s(t) = 0.58 sin(2π · 4.2t)</span>
+            <span class="equation">　　 + 0.27 sin(2π · 6.8t + 0.65)</span>
+            <span class="equation">　　 + 0.15 sin(2π · 2.3t + 1.40)</span>
+            <p>The three sine waves are added deterministically. Their weights sum to 1, so |s(t)| ≤ 1. Frequencies are 4.2, 6.8, and 2.3 Hz; phase offsets are in radians.</p>
+          </article>
+          <article class="model-block">
+            <h3>3 · Angular response</h3>
+            <span class="equation">A₀ = 1.50° · I</span>
+            <span class="equation">θ₀(t) = A₀ · s(t)</span>
+            <span class="equation">θ₁(t) = r · θ₀(t), &nbsp; r = 0.20</span>
+            <span class="equation">A₁ = r · A₀, &nbsp; ΔA = A₀ − A₁ = 0.80 · A₀</span>
+            <p>θ₀ is the unassisted angle; θ₁ is the simulated stabilized angle. Live cards show |θ(t)|; calculation cards show peak amplitudes.</p>
+          </article>
+          <article class="model-block">
+            <h3>4 · Hand and wrist motion</h3>
+            <span class="equation">q = 1 (bare), &nbsp; q = r (stabilized), &nbsp; m = I · q</span>
+            <span class="equation">xₕ = m[0.085s(t) + 0.018 sin(2π · 6.8t + 0.3)]</span>
+            <span class="equation">yₕ = m[0.055s(t) + 0.014 sin(2π · 4.2t + 0.8)]</span>
+            <span class="equation">φₕ = m[0.026s(t) + 0.006 sin(2π · 6.8t)] rad</span>
+            <p>xₕ and yₕ are translations in 3D model units; φₕ is a rotation about the screen-normal axis.</p>
+          </article>
+          <article class="model-block">
+            <h3>5 · Individual finger motion</h3>
+            <span class="equation">ψᵢw = 0.72i + 0.55w</span>
+            <span class="equation">δxᵢw = m · w · 0.075 sin(2π · 6.8t + ψᵢw)</span>
+            <span class="equation">δyᵢw = m · w · 0.060 sin(2π · 4.2t + ψᵢw + 0.6)</span>
+            <span class="equation">δzᵢw = 0.30 · δxᵢw</span>
+            <p><i>i</i> is the finger index (0–3; thumb = 4). <i>w</i> is the motion weight, increasing from the finger base toward its tip.</p>
+          </article>
+          <article class="model-block">
+            <h3>6 · 3D position transform</h3>
+            <span class="equation">pworld = Rz(φₕ) · (plocal + δᵢw) + [xₕ, yₕ, 0]ᵀ</span>
+            <span class="equation">Rz(φ) = [cosφ  −sinφ  0; sinφ  cosφ  0; 0  0  1]</span>
+            <p>δᵢw is zero for the palm and wrist; finger joints use the offsets above. The hand mesh is assembled from scaled ellipsoids and jointed capsule-like segments.</p>
+          </article>
+          <article class="model-block">
+            <h3>7 · Base hand geometry</h3>
+            <span class="equation">Ellipsoid E(c, a): Σⱼ ((pⱼ − cⱼ) / aⱼ)² = 1</span>
+            <span class="equation">Palm: c = (0.28, 0, 0), a = (1.03, 0.69, 0.27)</span>
+            <span class="equation">Wrist: c = (1.54, 0, −0.02), a = (1.05, 0.43, 0.34)</span>
+            <span class="equation">Finger tuple (y, xₜᵢₚ, r): index (.49, −2.13, .18); middle (.17, −2.37, .19)</span>
+            <span class="equation">Ring (−.16, −2.25, .175); little (−.46, −1.94, .15)</span>
+            <p>Finger joints use x = (−.34, −1.03, xₜᵢₚ + .55, xₜᵢₚ), y = (.83y, y, 1.03y, 1.04y), and z = (.015, .035, .04, .035). Segment radii are (1.03r, .91r, .76r); coordinates use 3D model units.</p>
+          </article>
+          <article class="model-block">
+            <h3>8 · Thumb and glove modules</h3>
+            <span class="equation">Thumb joints: (−.12, −.46, .06) → (−.55, −.83, .08)</span>
+            <span class="equation">→ (−1.12, −.84, .09) → (−1.49, −.62, .08)</span>
+            <span class="equation">Palm stabilizer center: (−.04, .08, .39), radius .36, depth .12</span>
+            <span class="equation">Motor box center: (.72, .03, .34); wrist tracker center: (1.62, .02, .36)</span>
+            <p>Thumb segment radii are .19, .16, and .13. Stabilizer top radius/depth = (.265, .055); motor box dimensions = (.34, .27, .12); tracker case dimensions = (.40, .39, .13). These static dark-gray meshes are attached to the stabilized-hand model.</p>
+          </article>
+          <article class="model-block wide">
+            <h3>9 · Camera and surface lighting</h3>
+            <span class="equation">Orthographic camera: y ∈ [−2.55, 2.55], x ∈ [−2.55a, 2.55a], a = canvas width / height</span>
+            <span class="equation">Camera position = (0, 0, 8), target = (0, 0, 0); near = 0.1, far = 30</span>
+            <span class="equation">L = normalize(−0.4, 0.65, 0.8), &nbsp; d = max(N · L, 0)</span>
+            <span class="equation">h = normalize(L + V), &nbsp; sₚ = max(N · h, 0)³⁴, &nbsp; rᵢₘ = (1 − max(N · V, 0))²</span>
+            <span class="equation">C = C₀(0.44 + 0.68d) + (0.2, 0.2, 0.2)sₚ + 0.1C₀rᵢₘ</span>
+            <p>N is the surface normal, V the view direction, and C₀ the selected hand/device color. Diffuse, specular, and rim terms provide the rendered 3D shading.</p>
+          </article>
+        </div>
+        <p class="model-foot"><strong>Scope and assumptions:</strong> r = 0.20 is a chosen visual residual (80% simulated attenuation), not a measured GyroGlove result. Frequencies, coefficients, maximum angle, and finger weights are illustrative parameters. This deterministic kinematic animation is not a physiological tremor model, a force/torque model, or a clinical prediction.</p>
+      </div>
+    </details>
+    <p class="note">The 3D models, calculations, and movement are illustrative. They do not represent clinical data, validated performance, or confirmed GyroGlove product specifications.</p>
+  </main>
+
+  <script>
+    (() => {
+      const sphere = makeSphere(20, 28);
+      const cylinder = makeCylinder(20);
+      const torus = makeTorus(28, 10);
+      const box = makeBox();
+      const renderers = [];
+      const maximumAngle = 1.5;
+      const residualMovement = 0.20;
+      let running = true;
+      let startTime = 0;
+      let lastTime = 0;
+
+      const vertexShader = `
+        attribute vec3 aPosition;
+        attribute vec3 aNormal;
+        uniform mat4 uModel;
+        uniform mat4 uViewProjection;
+        uniform mat3 uNormalMatrix;
+        uniform vec3 uScale;
+        varying vec3 vNormal;
+        varying vec3 vWorld;
+        void main() {
+          vec4 world = uModel * vec4(aPosition * uScale, 1.0);
+          vWorld = world.xyz;
+          vNormal = normalize(uNormalMatrix * aNormal);
+          gl_Position = uViewProjection * world;
+        }
+      `;
+      const fragmentShader = `
+        precision mediump float;
+        uniform vec3 uColor;
+        varying vec3 vNormal;
+        varying vec3 vWorld;
+        void main() {
+          vec3 n = normalize(vNormal);
+          vec3 lightDir = normalize(vec3(-0.4, 0.65, 0.8));
+          float diffuse = max(dot(n, lightDir), 0.0);
+          vec3 viewDir = normalize(vec3(0.0, 0.0, 8.0) - vWorld);
+          vec3 halfDir = normalize(lightDir + viewDir);
+          float specular = pow(max(dot(n, halfDir), 0.0), 34.0);
+          float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 2.0);
+          vec3 color = uColor * (0.44 + diffuse * 0.68) + vec3(0.2) * specular + uColor * rim * 0.1;
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `;
+
+      function compileShader(gl, type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          const message = gl.getShaderInfoLog(shader);
+          gl.deleteShader(shader);
+          throw new Error("Unable to compile 3D shader: " + message);
+        }
+        return shader;
+      }
+
+      function createRenderer(canvas, dark) {
+        const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
+        if (!gl) {
+          canvas.replaceWith(Object.assign(document.createElement("p"), {
+            className: "webgl-error",
+            textContent: "WebGL is not available in this browser, so the 3D model cannot be displayed."
+          }));
+          return null;
+        }
+        const program = gl.createProgram();
+        gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, vertexShader));
+        gl.attachShader(program, compileShader(gl, gl.FRAGMENT_SHADER, fragmentShader));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          throw new Error("Unable to initialize 3D rendering: " + gl.getProgramInfoLog(program));
+        }
+        gl.useProgram(program);
+        const locations = {
+          position: gl.getAttribLocation(program, "aPosition"),
+          normal: gl.getAttribLocation(program, "aNormal"),
+          model: gl.getUniformLocation(program, "uModel"),
+          viewProjection: gl.getUniformLocation(program, "uViewProjection"),
+          normalMatrix: gl.getUniformLocation(program, "uNormalMatrix"),
+          scale: gl.getUniformLocation(program, "uScale"),
+          color: gl.getUniformLocation(program, "uColor")
+        };
+        const meshes = [sphere, cylinder, torus, box].map(mesh => {
+          const position = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, position);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.positions), gl.STATIC_DRAW);
+          const normal = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, normal);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.normals), gl.STATIC_DRAW);
+          return { position, normal, count: mesh.positions.length / 3 };
+        });
+        gl.enable(gl.DEPTH_TEST);
+        gl.enable(gl.CULL_FACE);
+        gl.cullFace(gl.BACK);
+        return { canvas, gl, program, locations, meshes, dark };
+      }
+
+      function resize(renderer) {
+        const { canvas, gl } = renderer;
+        const rect = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, Math.round(rect.width * ratio));
+        const height = Math.max(1, Math.round(rect.height * ratio));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        gl.viewport(0, 0, width, height);
+        const aspect = width / height;
+        const halfHeight = 2.55;
+        const projection = orthographic(-halfHeight * aspect, halfHeight * aspect, -halfHeight, halfHeight, .1, 30);
+        const view = lookAt([0, 0, 8], [0, 0, 0], [0, 1, 0]);
+        gl.useProgram(renderer.program);
+        gl.uniformMatrix4fv(renderer.locations.viewProjection, false, multiply(projection, view));
+      }
+
+      function drawMesh(renderer, meshIndex, position, scale, color, rotation) {
+        const { gl, locations, meshes } = renderer;
+        const mesh = meshes[meshIndex];
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.position);
+        gl.enableVertexAttribArray(locations.position);
+        gl.vertexAttribPointer(locations.position, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normal);
+        gl.enableVertexAttribArray(locations.normal);
+        gl.vertexAttribPointer(locations.normal, 3, gl.FLOAT, false, 0, 0);
+        const model = compose(position, rotation || [0, 0, 0, 1]);
+        const normal = normalMatrix(model, scale);
+        gl.uniformMatrix4fv(locations.model, false, model);
+        gl.uniformMatrix3fv(locations.normalMatrix, false, normal);
+        gl.uniform3fv(locations.scale, scale);
+        gl.uniform3fv(locations.color, color);
+        gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+      }
+
+      function sphereAt(renderer, position, scale, color, rotation) {
+        drawMesh(renderer, 0, position, scale, color, rotation);
+      }
+      function segment(renderer, from, to, radius, color) {
+        const delta = subtract(to, from);
+        const length = magnitude(delta);
+        const direction = normalize(delta);
+        const rotation = fromY(direction);
+        const midpoint = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2];
+        drawMesh(renderer, 1, midpoint, [radius * 2, length + radius * .12, radius * 2], color, rotation);
+      }
+
+      function drawHand(renderer, time, intensity, signal) {
+        const gl = renderer.gl;
+        const dark = renderer.dark;
+        const skin = dark ? [.205, .218, .232] : [.79, .59, .46];
+        const palmColor = dark ? [.17, .183, .198] : [.77, .56, .43];
+        const digitColor = dark ? [.22, .232, .247] : [.83, .64, .51];
+        const assistance = dark ? residualMovement : 1;
+        const movement = intensity * assistance;
+        const rootX = movement * (.085 * signal + .018 * Math.sin(time * Math.PI * 13.6 + .3));
+        const rootY = movement * (.055 * signal + .014 * Math.sin(time * Math.PI * 8.4 + .8));
+        const rootAngle = movement * (.026 * signal + .006 * Math.sin(time * Math.PI * 13.6));
+        const root = rotationZ(rootAngle, rootX, rootY);
+
+        gl.useProgram(renderer.program);
+        gl.uniformMatrix4fv(renderer.locations.model, false, root);
+        gl.clearColor(.67, .66, .67, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        const local = (x, y, z) => transformPoint(root, [x, y, z]);
+        const addSphere = (p, s, c, r) => sphereAt(renderer, local(p[0], p[1], p[2]), s, c, r);
+        const addSegment = (a, b, r, c) => segment(renderer, local(a[0], a[1], a[2]), local(b[0], b[1], b[2]), r, c);
+        const shakeFinger = (point, fingerIndex, weight) => {
+          const phase = fingerIndex * .72 + weight * .55;
+          const lateral = movement * weight * .075 * Math.sin(time * Math.PI * 13.6 + phase);
+          const vertical = movement * weight * .06 * Math.sin(time * Math.PI * 8.4 + phase + .6);
+          return [point[0] + lateral, point[1] + vertical, point[2] + lateral * .3];
+        };
+
+        addSphere([1.54, 0, -.02], [1.05, .43, .34], skin);
+        addSphere([.28, 0, 0], [1.03, .69, .27], palmColor);
+
+        const fingers = [
+          { y: .49, tip: -2.13, radius: .18 },
+          { y: .17, tip: -2.37, radius: .19 },
+          { y: -.16, tip: -2.25, radius: .175 },
+          { y: -.46, tip: -1.94, radius: .15 }
+        ];
+        fingers.forEach((finger, index) => {
+          const r = finger.radius;
+          const start = shakeFinger([-.34, finger.y * .83, .015], index, .16);
+          const middle = shakeFinger([-1.03, finger.y, .035], index, .48);
+          const knuckle = shakeFinger([finger.tip + .55, finger.y * 1.03, .04], index, .78);
+          const tip = shakeFinger([finger.tip, finger.y * 1.04, .035], index, 1);
+          addSegment(start, middle, r * 1.03, digitColor);
+          addSegment(middle, knuckle, r * .91, digitColor);
+          addSegment(knuckle, tip, r * .76, digitColor);
+          addSphere(start, [r * 1.02, r * 1.02, r * .88], digitColor);
+          addSphere(middle, [r * .94, r * .94, r * .86], digitColor);
+          addSphere(knuckle, [r * .82, r * .82, r * .76], digitColor);
+          addSphere(tip, [r * .76, r * .76, r * .72], digitColor);
+        });
+        const thumbRoot = shakeFinger([-.12, -.46, .06], 4, .18);
+        const thumbJoint = shakeFinger([-.55, -.83, .08], 4, .5);
+        const thumbTipJoint = shakeFinger([-1.12, -.84, .09], 4, .8);
+        const thumbTip = shakeFinger([-1.49, -.62, .08], 4, 1);
+        addSegment(thumbRoot, thumbJoint, .19, digitColor);
+        addSegment(thumbJoint, thumbTipJoint, .16, digitColor);
+        addSegment(thumbTipJoint, thumbTip, .13, digitColor);
+        addSphere(thumbJoint, [.18, .18, .15], digitColor);
+        addSphere(thumbTipJoint, [.15, .15, .13], digitColor);
+        addSphere(thumbTip, [.12, .12, .11], digitColor);
+
+        if (dark) {
+          addSphere([.23, .05, .265], [.65, .48, .09], [.25, .27, .29]);
+          const puckRotation = fromY([0, 0, 1]);
+          const puckCenter = local(-.04, .08, .39);
+          drawMesh(renderer, 1, puckCenter, [.72, .12, .72], [.105, .11, .12], puckRotation);
+          drawMesh(renderer, 1, local(-.04, .08, .47), [.53, .055, .53], [.23, .24, .25], puckRotation);
+          drawMesh(renderer, 2, local(-.04, .08, .51), [.6, .6, .6], [.12, .13, .14]);
+          drawMesh(renderer, 3, local(.72, .03, .34), [.34, .27, .12], [.16, .17, .18], rotationZ(.12, 0, 0));
+          drawMesh(renderer, 3, local(.72, .03, .415), [.25, .18, .025], [.09, .1, .11], rotationZ(.12, 0, 0));
+          drawMesh(renderer, 1, local(.9, .02, .32), [.38, .23, .38], [.13, .14, .15], fromY([1, 0, 0]));
+          drawMesh(renderer, 3, local(1.62, .02, .36), [.4, .39, .13], [.115, .12, .13], rotationZ(-.08, 0, 0));
+          drawMesh(renderer, 3, local(1.62, .02, .45), [.31, .29, .045], [.075, .08, .09], rotationZ(-.08, 0, 0));
+          drawMesh(renderer, 3, local(1.62, .02, .48), [.245, .21, .018], [.12, .13, .14], rotationZ(-.08, 0, 0));
+        }
+      }
+
+      function render(now) {
+        if (!startTime) startTime = now;
+        if (!lastTime) lastTime = now;
+        if (running) startTime += now - lastTime;
+        lastTime = now;
+        const t = startTime / 1000;
+        const amount = Number(document.getElementById("intensity").value) / 10;
+        const signal = Math.sin(t * Math.PI * 8.4) * .58
+          + Math.sin(t * Math.PI * 13.6 + .65) * .27
+          + Math.sin(t * Math.PI * 4.6 + 1.4) * .15;
+        const peakAngle = maximumAngle * amount;
+        const stabilizedPeak = peakAngle * residualMovement;
+        const angleReduction = peakAngle - stabilizedPeak;
+        const liveAngle = peakAngle * Math.abs(signal);
+
+        renderers.forEach(renderer => {
+          if (!renderer) return;
+          resize(renderer);
+          drawHand(renderer, t, amount, signal);
+        });
+        document.getElementById("bareReadout").textContent = liveAngle.toFixed(2) + "°";
+        document.getElementById("gloveReadout").textContent = (liveAngle * residualMovement).toFixed(2) + "°";
+        document.getElementById("calcIntensity").textContent = Math.round(amount * 100) + "%";
+        document.getElementById("calcBare").textContent = peakAngle.toFixed(2) + "°";
+        document.getElementById("calcGlove").textContent = stabilizedPeak.toFixed(2) + "°";
+        document.getElementById("calcReduction").textContent = angleReduction.toFixed(2) + "° · "
+          + Math.round((1 - residualMovement) * 100) + "%";
+        requestAnimationFrame(render);
+      }
+
+      document.getElementById("intensity").addEventListener("input", event => {
+        document.getElementById("rangeValue").textContent = (Number(event.target.value) * 10) + "%";
+      });
+      document.getElementById("pauseButton").addEventListener("click", event => {
+        running = !running;
+        event.currentTarget.textContent = running ? "Pause animation" : "Resume animation";
+        document.getElementById("page").classList.toggle("paused", !running);
+        document.getElementById("statusText").textContent = running ? "SIMULATION ACTIVE" : "SIMULATION PAUSED";
+        lastTime = 0;
+      });
+      window.addEventListener("resize", () => renderers.forEach(renderer => renderer && resize(renderer)));
+      renderers.push(createRenderer(document.getElementById("bareCanvas"), false));
+      renderers.push(createRenderer(document.getElementById("gloveCanvas"), true));
+      renderers.forEach(renderer => renderer && resize(renderer));
+      requestAnimationFrame(render);
+
+      function makeSphere(latitudeBands, longitudeBands) {
+        const positions = [], normals = [];
+        for (let lat = 0; lat < latitudeBands; lat++) {
+          const theta1 = lat * Math.PI / latitudeBands;
+          const theta2 = (lat + 1) * Math.PI / latitudeBands;
+          for (let lon = 0; lon < longitudeBands; lon++) {
+            const phi1 = lon * 2 * Math.PI / longitudeBands;
+            const phi2 = (lon + 1) * 2 * Math.PI / longitudeBands;
+            const points = [
+              point(theta1, phi1), point(theta2, phi2), point(theta2, phi1),
+              point(theta1, phi1), point(theta1, phi2), point(theta2, phi2)
+            ];
+            points.forEach(p => { positions.push(...p); normals.push(...p); });
+          }
+        }
+        return { positions, normals };
+        function point(theta, phi) { return [Math.sin(theta) * Math.cos(phi), Math.cos(theta), Math.sin(theta) * Math.sin(phi)]; }
+      }
+
+      function makeCylinder(steps) {
+        const positions = [], normals = [];
+        for (let i = 0; i < steps; i++) {
+          const a = i * Math.PI * 2 / steps, b = (i + 1) * Math.PI * 2 / steps;
+          const p1 = [Math.cos(a) * .5, -.5, Math.sin(a) * .5];
+          const p2 = [Math.cos(b) * .5, -.5, Math.sin(b) * .5];
+          const p3 = [Math.cos(b) * .5, .5, Math.sin(b) * .5];
+          const p4 = [Math.cos(a) * .5, .5, Math.sin(a) * .5];
+          const n1 = [Math.cos(a), 0, Math.sin(a)], n2 = [Math.cos(b), 0, Math.sin(b)];
+          triangle(p1, p3, p2, n1, n2, n2);
+          triangle(p1, p4, p3, n1, n1, n2);
+          triangle([0, -.5, 0], p1, p2, [0, -1, 0], [0, -1, 0], [0, -1, 0]);
+          triangle([0, .5, 0], p3, p4, [0, 1, 0], [0, 1, 0], [0, 1, 0]);
+        }
+        return { positions, normals };
+        function triangle(a, b, c, na, nb, nc) { positions.push(...a, ...b, ...c); normals.push(...na, ...nb, ...nc); }
+      }
+
+      function makeTorus(radial, tubular) {
+        const positions = [], normals = [];
+        for (let i = 0; i < radial; i++) {
+          for (let j = 0; j < tubular; j++) {
+            const p = [torusPoint(i, j), torusPoint(i + 1, j), torusPoint(i + 1, j + 1), torusPoint(i, j + 1)];
+            add(p[0], p[1], p[2]); add(p[0], p[2], p[3]);
+          }
+        }
+        return { positions, normals };
+        function torusPoint(i, j) {
+          const u = i * 2 * Math.PI / radial, v = j * 2 * Math.PI / tubular;
+          const radius = .5 + .09 * Math.cos(v);
+          const pos = [radius * Math.cos(u), radius * Math.sin(u), .09 * Math.sin(v)];
+          const normal = [Math.cos(v) * Math.cos(u), Math.cos(v) * Math.sin(u), Math.sin(v)];
+          return { pos, normal };
+        }
+        function add(a, b, c) { [a, b, c].forEach(v => { positions.push(...v.pos); normals.push(...v.normal); }); }
+      }
+
+      function makeBox() {
+        const positions = [], normals = [];
+        const faces = [
+          [[0,0,1], [[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],
+          [[0,0,-1], [[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]]],
+          [[1,0,0], [[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]]],
+          [[-1,0,0], [[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]]],
+          [[0,1,0], [[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]]],
+          [[0,-1,0], [[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]]
+        ];
+        faces.forEach(face => {
+          const q = face[1], n = face[0];
+          [q[0], q[1], q[2], q[0], q[2], q[3]].forEach(v => { positions.push(...v); normals.push(...n); });
+        });
+        return { positions, normals };
+      }
+
+      function subtract(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+      function magnitude(v) { return Math.hypot(v[0], v[1], v[2]); }
+      function normalize(v) { const m = magnitude(v) || 1; return [v[0]/m, v[1]/m, v[2]/m]; }
+      function fromY(direction) {
+        const a = [0, 1, 0], b = normalize(direction), dot = a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+        if (dot < -0.999999) return [1, 0, 0, 0];
+        const cross = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+        return normalizeQuaternion([cross[0], cross[1], cross[2], 1 + dot]);
+      }
+      function normalizeQuaternion(q) { const l = Math.hypot(q[0],q[1],q[2],q[3]) || 1; return q.map(v => v/l); }
+      function quaternionMatrix(q) {
+        const [x,y,z,w] = q, x2=x+x, y2=y+y, z2=z+z;
+        return new Float32Array([
+          1-(y*y2+z*z2), x*y2+z*w*2, x*z2-y*w*2, 0,
+          x*y2-z*w*2, 1-(x*x2+z*z2), y*z2+x*w*2, 0,
+          x*z2+y*w*2, y*z2-x*w*2, 1-(x*x2+y*y2), 0,
+          0,0,0,1
+        ]);
+      }
+      function compose(position, quaternion) {
+        const m = quaternionMatrix(quaternion);
+        m[12]=position[0]; m[13]=position[1]; m[14]=position[2];
+        return m;
+      }
+      function rotationZ(angle, x, y) {
+        const c = Math.cos(angle), s = Math.sin(angle);
+        return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, x,y,0,1]);
+      }
+      function normalMatrix(model, scale) {
+        return new Float32Array([
+          model[0]/scale[0], model[1]/scale[0], model[2]/scale[0],
+          model[4]/scale[1], model[5]/scale[1], model[6]/scale[1],
+          model[8]/scale[2], model[9]/scale[2], model[10]/scale[2]
+        ]);
+      }
+      function transformPoint(matrix, point) {
+        return [
+          matrix[0]*point[0]+matrix[4]*point[1]+matrix[8]*point[2]+matrix[12],
+          matrix[1]*point[0]+matrix[5]*point[1]+matrix[9]*point[2]+matrix[13],
+          matrix[2]*point[0]+matrix[6]*point[1]+matrix[10]*point[2]+matrix[14]
+        ];
+      }
+      function multiply(a, b) {
+        const out = new Float32Array(16);
+        for (let col=0; col<4; col++) for (let row=0; row<4; row++) {
+          out[col*4+row] = a[row]*b[col*4] + a[4+row]*b[col*4+1] + a[8+row]*b[col*4+2] + a[12+row]*b[col*4+3];
+        }
+        return out;
+      }
+      function orthographic(left, right, bottom, top, near, far) {
+        return new Float32Array([
+          2/(right-left),0,0,0, 0,2/(top-bottom),0,0, 0,0,-2/(far-near),0,
+          -(right+left)/(right-left),-(top+bottom)/(top-bottom),-(far+near)/(far-near),1
+        ]);
+      }
+      function lookAt(eye, center, up) {
+        const z=normalize(subtract(eye,center)), x=normalize([up[1]*z[2]-up[2]*z[1],up[2]*z[0]-up[0]*z[2],up[0]*z[1]-up[1]*z[0]]), y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+        return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]),-(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]),-(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]),1]);
+      }
+    })();
+  </script>
+</body>
+</html>
